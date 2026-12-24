@@ -979,8 +979,8 @@
           return;
         }
 
-        // Basic anti-cheat sanity cap matching supabase-setup.sql
-        if (entry.best_score > entry.survival_time_sec * 1800 + 2500) {
+        // Basic anti-cheat sanity cap matching supabase-setup.sql (raised for Overdrive x6 combos!)
+        if (entry.best_score > entry.survival_time_sec * 4500 + 5000) {
           console.warn('Score failed sanity check, skipping remote submit.');
           return;
         }
