@@ -257,10 +257,21 @@
     }
     .modal-card { width: 100%; max-width: 920px; display: grid; grid-template-columns: 1.24fr 0.86fr; gap: 16px; padding: 20px; max-height: 94dvh; overflow-y: auto; }
     .modal-divider { border-left: 1px solid rgba(255,255,255,0.2); padding-left: 14px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .go-mobile-lb-btn { display: none; }
+    .go-lb-back-btn { display: none; }
+    @media (min-width: 841px) { #menuBtn { grid-column: 1 / -1; } }
+    .go-veh-img { width: 82px; height: 70px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(255,160,0,0.45)); flex-shrink: 0; }
     @media (max-width: 840px) {
-      .modal-card { grid-template-columns: 1fr; max-width: 440px; padding: 15px; gap: 14px; }
+      .modal-card { grid-template-columns: 1fr; max-width: 420px; padding: 14px; gap: 12px; }
       .modal-divider { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-left: 0; padding-top: 12px; }
       .title-3d-start { font-size: 26px !important; }
+      #gameOverScreen .modal-card { padding: 14px 13px; gap: 10px; max-height: none; overflow: visible; }
+      #gameOverScreen .go-lb-col { display: none; }
+      #gameOverScreen.show-lb .go-summary-col { display: none !important; }
+      #gameOverScreen.show-lb .go-lb-col { display: flex !important; border-left: none; border-top: none; padding: 0; }
+      #gameOverScreen.show-lb .go-lb-back-btn { display: inline-flex; }
+      .go-mobile-lb-btn { display: block; }
+      .go-veh-img { width: 70px; height: 60px; }
     }
 
     .field-input {
@@ -561,76 +572,90 @@
     </div>
   </section>
 
-  <!-- ==================== GAME OVER SCREEN ==================== -->
+  <!-- ==================== GAME OVER SCREEN (1-Screen Screenshot Ready!) ==================== -->
   <section id="gameOverScreen" class="modal-backdrop hidden">
-    <div class="glass-panel modal-card">
-      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:11px; text-align:center;">
+    <div class="glass-panel modal-card" style="border-width: 2.5px; border-color: rgba(255,224,130,0.68);">
+      <!-- Left / Main: Complete 1-Screen Screenshot Score Card -->
+      <div class="go-summary-col" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; text-align:center;">
         <div>
-          <div id="goEmoji" style="font-size:42px; line-height:1;">🎉</div>
-          <div id="goNewBestBadge" class="hidden" style="display:inline-block; margin-top:4px; padding:2px 12px; border-radius:999px; background:#FFC107; color:#5C2200; font-size:11px; font-weight:800;">
-            ✨ NEW PERSONAL BEST! ✨
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+            <span class="brand-mark" style="margin:0; font-size:12px;">Kubota Farm Thailand</span>
+            <span id="goNewBestBadge" class="hidden" style="display:inline-block; padding:2px 10px; border-radius:999px; background:#FFC107; color:#5C2200; font-size:10.5px; font-weight:800;">
+              ✨ NEW BEST! ✨
+            </span>
           </div>
-          <h2 class="title-3d" style="font-size:30px; margin:4px 0 2px;">จบเกม! (GAME OVER)</h2>
-          <div id="goRankText" style="font-size:13px; font-weight:700; color:#81D4FA;">อันดับของคุณ: #- / 0 คน</div>
+          <h2 class="title-3d" style="font-size:26px; margin:2px 0 0;">ENDLESS DASH • RESULT</h2>
         </div>
 
-        <div style="padding:13px; border-radius:16px; background:rgba(0,0,0,0.34); border:1.5px solid rgba(255,224,130,0.5);">
-          <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.75); letter-spacing:0.06em;">FINAL SCORE</div>
-          <div id="goScore" style="font-family:'Fredoka',sans-serif; font-size:42px; font-weight:700; color:#FFE082; line-height:1.05;">0</div>
-          <div style="margin-top:5px; font-size:11.5px; font-weight:700;">
-            ⏱️ <span id="goTime">00:00</span> &nbsp;•&nbsp;
-            BEST: <span id="goBest" style="color:#A5D6A7;">0</span> &nbsp;•&nbsp;
-            MAX: <span id="goMaxCombo" style="color:#FFB74D;">x1</span>
+        <!-- Vehicle + Player Name + Department -->
+        <div style="display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 12px; border-radius:16px; background:rgba(255,255,255,0.10); border:1.5px solid rgba(255,255,255,0.24);">
+          <img id="goVehImg" src="assets/vehicle_tractor.png" alt="Vehicle" class="go-veh-img" />
+          <div style="text-align:left; min-width:0;">
+            <div style="font-size:10px; font-weight:700; color:#FFE082; letter-spacing:0.06em;">PLAYER</div>
+            <div id="goPlayerName" style="font-size:20px; font-weight:800; color:#FFFFFF; line-height:1.15; word-break:break-word;">Player</div>
+            <div id="goPlayerDept" style="font-size:11.5px; font-weight:600; color:#81D4FA; line-height:1.25; margin-top:2px;">KUBOTA FARM Department</div>
           </div>
-          <div id="goZone" style="margin-top:5px; display:inline-block; font-size:11px; font-weight:700; padding:2px 10px; border-radius:999px; background:rgba(255,255,255,0.16);">Zone 1</div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px; font-size:10px; font-weight:700;">
-          <div style="padding:6px 2px; border-radius:10px; background:rgba(255,255,255,0.12);">🌾<div id="goStatRice" style="font-size:14px;">0</div>ข้าว</div>
-          <div style="padding:6px 2px; border-radius:10px; background:rgba(255,255,255,0.12);">🍃<div id="goStatLeaf" style="font-size:14px;">0</div>Zero</div>
-          <div style="padding:6px 2px; border-radius:10px; background:rgba(255,255,255,0.12);">⭐<div id="goStatStar" style="font-size:14px;">0</div>ดาว</div>
-          <div style="padding:6px 2px; border-radius:10px; background:rgba(255,255,255,0.12);">💧<div id="goStatSpray" style="font-size:14px;">0</div>พ่นแม่น</div>
-          <div style="padding:6px 2px; border-radius:10px; background:rgba(255,255,255,0.12);">💦<div id="goStatClean" style="font-size:14px;">0</div>ดับควัน</div>
+        <!-- Hero Orange Score Box -->
+        <div style="padding:12px 14px; border-radius:18px; background:linear-gradient(135deg, #FF7B1F 0%, #F36000 100%); border:2.5px solid #FFE082; box-shadow:0 6px 20px rgba(255,102,0,0.45);">
+          <div style="font-size:10.5px; font-weight:800; color:#FFF3E0; letter-spacing:0.09em;">FINAL SCORE</div>
+          <div id="goScore" style="font-family:'Fredoka',sans-serif; font-size:48px; font-weight:700; color:#FFF9C4; line-height:1.02; text-shadow:0 3px 0 rgba(100,30,0,0.45);">0</div>
+          <div style="font-size:11px; font-weight:700; color:#FFF3E0; margin-top:2px;">
+            PERSONAL BEST: <span id="goBest" style="color:#FFFFFF;">0</span>
+          </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button id="openShareCardBtn" type="button" class="line-btn">🖼️ บันทึกรูปคะแนน (Save Image)</button>
-          <button id="retryBtn" type="button" class="cta-btn">🔄 เล่นอีกครั้ง! (RETRY)</button>
-          <button id="menuBtn" type="button" class="sub-btn">🚜 เปลี่ยนรถ / ชื่อ / แผนก</button>
+        <!-- Rank / Time / Max Combo -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px;">
+          <div style="padding:8px 4px; border-radius:13px; background:rgba(0,0,0,0.34); border:1.5px solid rgba(255,255,255,0.2);">
+            <div style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.72);">RANK</div>
+            <div id="goRankText" style="font-family:'Fredoka',sans-serif; font-size:17px; font-weight:700; color:#FFE082;">#1 / 1</div>
+          </div>
+          <div style="padding:8px 4px; border-radius:13px; background:rgba(0,0,0,0.34); border:1.5px solid rgba(255,255,255,0.2);">
+            <div style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.72);">TIME</div>
+            <div id="goTime" style="font-family:'Fredoka',sans-serif; font-size:17px; font-weight:700; color:#81D4FA;">00:00</div>
+          </div>
+          <div style="padding:8px 4px; border-radius:13px; background:rgba(0,0,0,0.34); border:1.5px solid rgba(255,255,255,0.2);">
+            <div style="font-size:9.5px; font-weight:700; color:rgba(255,255,255,0.72);">MAX COMBO</div>
+            <div id="goMaxCombo" style="font-family:'Fredoka',sans-serif; font-size:17px; font-weight:700; color:#FFAB40;">x1</div>
+          </div>
+        </div>
+
+        <!-- Zone + Item Summary (compact single row) -->
+        <div style="display:flex; flex-direction:column; gap:5px; padding:7px 10px; border-radius:13px; background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18);">
+          <div id="goZone" style="font-size:11.5px; font-weight:700; color:#A5D6A7;">ไปถึง: Zone 1: นาข้าว</div>
+          <div style="display:flex; justify-content:space-around; font-size:11.5px; font-weight:700;">
+            <span>🌾 <span id="goStatRice">0</span></span>
+            <span>🍃 <span id="goStatLeaf">0</span></span>
+            <span>⭐ <span id="goStatStar">0</span></span>
+            <span>💧 <span id="goStatSpray">0</span></span>
+            <span>💦 <span id="goStatClean">0</span></span>
+          </div>
+        </div>
+
+        <div style="font-size:11px; font-weight:700; color:#FFE082; padding:4px 10px; border-radius:999px; background:rgba(255,193,7,0.16); border:1px dashed rgba(255,224,130,0.6);">
+          📸 แคปหน้าจอนี้ส่งเข้ากลุ่ม LINE ได้เลย!
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button id="retryBtn" type="button" class="cta-btn" style="padding:11px 14px; font-size:16px;">🔄 เล่นอีกครั้ง! (RETRY)</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <button id="goShowLbBtn" type="button" class="sub-btn go-mobile-lb-btn" style="border-color:#FFE082; color:#FFE082;">🏆 ดูอันดับทั้งหมด</button>
+            <button id="menuBtn" type="button" class="sub-btn" style="grid-column: span 1;">🚜 เปลี่ยนรถ / ชื่อ</button>
+          </div>
         </div>
       </div>
 
-      <div class="modal-divider">
-        <div style="display:flex; align-items:center; justify-content:space-between;">
+      <!-- Right: Full Scrollable Live Leaderboard -->
+      <div class="modal-divider go-lb-col">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
           <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 อันดับทั้งหมด (เลื่อนดูได้ทุกคน)</span>
           <span id="goPlayersCount" style="font-size:10.5px; font-weight:700; color:rgba(255,255,255,0.75);">0 คน</span>
         </div>
-        <div id="goLbList" class="lb-scroll" style="max-height:400px;"></div>
+        <div id="goLbList" class="lb-scroll" style="max-height:420px;"></div>
+        <button id="goHideLbBtn" type="button" class="sub-btn go-lb-back-btn" style="justify-content:center;">← กลับไปหน้าสรุปคะแนน</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ==================== SAVE SCORE CARD MODAL ==================== -->
-  <section id="shareModal" class="modal-backdrop hidden" style="z-index: 60;">
-    <div class="glass-panel" style="width:100%; max-width:410px; padding:14px; display:flex; flex-direction:column; gap:9px; text-align:center; max-height:94dvh; overflow-y:auto;">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
-        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:15.5px; color:#FFE082;">🖼️ บันทึกรูปภาพคะแนน</h3>
-        <button id="closeShareBtn" type="button" class="util-btn" style="width:32px; height:32px;">✕</button>
-      </div>
-      <div style="flex-shrink:0; border-radius:14px; overflow:hidden; border:2px solid #FFE082; background:#0F2026; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
-        <img id="sharePreviewImg" alt="Score Share Card" style="width:100%; max-height:54dvh; object-fit:contain; display:block; margin:0 auto; -webkit-touch-callout:default; user-select:auto;" />
-      </div>
-      <div id="lineInAppHint" class="hidden" style="flex-shrink:0; padding:8px 10px; border-radius:12px; background:rgba(255,193,7,0.18); border:1.5px solid #FFE082; color:#FFF9C4; font-size:11.5px; font-weight:700; line-height:1.45;">
-        📱 ใน LINE ไม่รองรับปุ่มดาวน์โหลดโดยตรง<br />
-        <span style="color:#81D4FA;">แตะค้างที่รูปด้านบน → เลือก “บันทึกรูปภาพ”</span><br />
-        หรือกดปุ่มสีเขียวด้านล่างเพื่อเปิดใน Chrome / Safari
-      </div>
-      <button id="downloadCardBtn" type="button" class="line-btn" style="flex-shrink:0;">⬇️ บันทึกรูปคะแนนลงเครื่อง (.png)</button>
-      <p id="normalSaveHint" style="margin:0; font-size:11px; color:rgba(255,255,255,0.86); line-height:1.4; flex-shrink:0;">
-        บันทึกรูปแล้วนำไปกดส่งในกลุ่ม LINE ได้เลย 💚<br />
-        <span style="opacity:0.76;">(iPhone/iPad: แตะค้างที่รูป → บันทึกไปยัง “รูปภาพ”)</span>
-      </p>
-      <button id="closeShareBottomBtn" type="button" class="sub-btn" style="flex-shrink:0;">ปิดหน้าต่าง</button>
     </div>
   </section>
 
@@ -1144,7 +1169,6 @@
         $('startScreen').classList.add('hidden');
         $('pauseScreen').classList.add('hidden');
         $('gameOverScreen').classList.add('hidden');
-        $('shareModal').classList.add('hidden');
         $('hudLayer').classList.remove('hidden');
         $('liveLbPanel').classList.remove('open');
         updateHud(); renderLiveLb(true);
@@ -1185,15 +1209,18 @@
 
         // Update UI immediately with local stats first
         try {
+          goScreen.classList.remove('show-lb');
           const localRank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-          $('goEmoji').textContent = isNewBest ? '🏆' : '🎉';
+          $('goVehImg').src = VEHICLES[player.selectedVehicle].src;
+          $('goPlayerName').textContent = player.nickname || 'Player';
+          $('goPlayerDept').textContent = player.department;
           $('goNewBestBadge').classList.toggle('hidden', !isNewBest);
           $('goScore').textContent = game.score.toLocaleString();
           $('goTime').textContent = fmtTime(game.elapsed);
           $('goBest').textContent = player.personalBest.toLocaleString();
           $('goMaxCombo').textContent = `x${game.maxMultiplier}`;
-          $('goZone').textContent = game.highestZoneLabel;
-          $('goRankText').textContent = `อันดับของคุณ: #${localRank} / ${lbData.length} คน`;
+          $('goZone').textContent = `ไปถึง: ${game.highestZoneLabel}`;
+          $('goRankText').textContent = `#${localRank} / ${lbData.length}`;
           $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
           $('goStatRice').textContent = game.stats.rice;
           $('goStatLeaf').textContent = game.stats.leaf;
@@ -1211,7 +1238,7 @@
         }).then(() => {
           try {
             const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-            $('goRankText').textContent = `อันดับของคุณ: #${rank} / ${lbData.length} คน`;
+            $('goRankText').textContent = `#${rank} / ${lbData.length}`;
             $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
             renderAllPlayersLb($('goLbList'), true);
           } catch {}
@@ -2548,28 +2575,9 @@
       $('retryBtn').addEventListener('click', startGame);
       $('menuBtn').addEventListener('click', () => { stopConfetti(); game.screen = 'start'; $('gameOverScreen').classList.add('hidden'); $('startScreen').classList.remove('hidden'); renderStart(); });
 
-      // Save Score Card Image Actions (Download PNG to device -> share manually in LINE)
-      $('openShareCardBtn').addEventListener('click', openShareModal);
-      $('closeShareBtn').addEventListener('click', () => $('shareModal').classList.add('hidden'));
-      $('closeShareBottomBtn').addEventListener('click', () => $('shareModal').classList.add('hidden'));
-      $('downloadCardBtn').addEventListener('click', () => {
-        if (isLineInApp) {
-          // Official LINE parameter to reopen current URL in phone's external Chrome/Safari browser
-          const u = new URL(window.location.href);
-          u.searchParams.set('openExternalBrowser', '1');
-          window.location.href = u.toString();
-          return;
-        }
-        if (!game.lastShareDataUrl) return;
-        const safeName = (player.nickname || 'player').replace(/[^\wก-๙-]/g, '_');
-        const a = document.createElement('a');
-        a.href = game.lastShareDataUrl;
-        a.download = `kubota-score-${safeName}-${game.score}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast('บันทึกรูปลงเครื่องแล้ว! นำไปส่งในกลุ่ม LINE ได้เลย 💚');
-      });
+      // Mobile Game Over Leaderboard toggle
+      $('goShowLbBtn').addEventListener('click', () => $('gameOverScreen').classList.add('show-lb'));
+      $('goHideLbBtn').addEventListener('click', () => $('gameOverScreen').classList.remove('show-lb'));
 
       // Supabase Live Leaderboard Config Modal Wiring
       function openSupabaseModal() {
