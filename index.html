@@ -305,6 +305,18 @@
     @keyframes scorePop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
 
     #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+    .sync-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; cursor: pointer;
+      border: 1px solid #FFE082; background: rgba(255,193,7,0.22); color: #FFE082;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .sync-badge:hover { filter: brightness(1.12); }
+    .sync-badge.live { border-color: #69F0AE; background: rgba(16,185,129,0.26); color: #A7F3D0; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #FFC107; display: inline-block; }
+    .sync-badge.live .sync-dot { background: #34D399; box-shadow: 0 0 8px #34D399; }
+    #gameOverScreen.locked button { pointer-events: none !important; opacity: 0.72; }
+    #gameOverScreen button { transition: opacity 0.25s ease, transform 0.08s ease; }
     #toast {
       position: fixed; bottom: 108px; left: 50%; transform: translateX(-50%); z-index: 70;
       padding: 8px 18px; border-radius: 999px; background: rgba(20,32,38,0.95);
@@ -390,7 +402,14 @@
         <div style="font-family:'Fredoka','Prompt',sans-serif; font-size:13.5px; font-weight:700; color:#FFE082; display:flex; align-items:center; gap:5px;">
           <span>🏆</span><span>LEADERBOARD</span>
         </div>
-        <span id="lbCountTag" style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.78);">ALL 18</span>
+        <button id="liveSyncBadge" type="button" class="sync-badge" title="คลิกเพื่อตั้งค่า Supabase Live Leaderboard">
+          <span class="sync-dot"></span>
+          <span id="liveSyncLabel">LOCAL</span>
+        </button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:rgba(255,255,255,0.72); margin-top:-3px;">
+        <span id="lbCountTag">ALL 18 PLAYERS</span>
+        <span id="lbSyncHint">โหมด Local</span>
       </div>
       <div class="lb-tabs">
         <button id="tabPlayers" type="button" class="lb-tab active">ทุกคน (All)</button>
@@ -511,7 +530,10 @@
       <div class="modal-divider">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 Leaderboard (เลื่อนดูได้ทุกคน)</span>
-          <span style="font-size:9px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(255,193,7,0.22); border:1px solid #FFE082; color:#FFE082;">LOCAL</span>
+          <button id="startSyncBadge" type="button" class="sync-badge" title="คลิกเพื่อตั้งค่า Supabase Live Leaderboard">
+            <span class="sync-dot"></span>
+            <span id="startSyncLabel">LOCAL</span>
+          </button>
         </div>
         <div id="startLbList" class="lb-scroll" style="max-height:260px;"></div>
         <div class="lb-me-footer" style="display:flex; align-items:center; justify-content:space-between; cursor:default; margin-top:auto;">
@@ -572,7 +594,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <button id="openShareCardBtn" type="button" class="line-btn">🖼️ สร้างรูปภาพคะแนน แชร์ลง LINE!</button>
+          <button id="openShareCardBtn" type="button" class="line-btn">🖼️ บันทึกรูปคะแนน (Save Image)</button>
           <button id="retryBtn" type="button" class="cta-btn">🔄 เล่นอีกครั้ง! (RETRY)</button>
           <button id="menuBtn" type="button" class="sub-btn">🚜 เปลี่ยนรถ / ชื่อ / แผนก</button>
         </div>
@@ -588,22 +610,48 @@
     </div>
   </section>
 
-  <!-- ==================== SHARE IMAGE CARD MODAL (LINE Ready!) ==================== -->
+  <!-- ==================== SAVE SCORE CARD MODAL ==================== -->
   <section id="shareModal" class="modal-backdrop hidden" style="z-index: 60;">
     <div class="glass-panel" style="width:100%; max-width:410px; padding:16px; display:flex; flex-direction:column; gap:10px; text-align:center; max-height:94dvh; overflow-y:auto;">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:16px; color:#FFE082;">🖼️ การ์ดคะแนนสำหรับแชร์ลง LINE</h3>
+        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:16px; color:#FFE082;">🖼️ บันทึกรูปภาพคะแนน</h3>
         <button id="closeShareBtn" type="button" class="util-btn" style="width:32px; height:32px;">✕</button>
       </div>
       <div style="border-radius:14px; overflow:hidden; border:2px solid #FFE082; background:#142228; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
-        <img id="sharePreviewImg" alt="Score Share Card" style="width:100%; display:block; height:auto;" />
+        <img id="sharePreviewImg" alt="Score Share Card" style="width:100%; display:block; height:auto; -webkit-touch-callout:default; user-select:auto;" />
       </div>
-      <button id="nativeShareBtn" type="button" class="line-btn">📤 แชร์รูปเข้ากลุ่ม LINE ทันที</button>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button id="downloadCardBtn" type="button" class="sub-btn">⬇️ บันทึกรูป (.png)</button>
-        <button id="copyCardImgBtn" type="button" class="sub-btn">📋 คัดลอกรูป (Ctrl+V)</button>
+      <button id="downloadCardBtn" type="button" class="line-btn">⬇️ บันทึกรูปคะแนนลงเครื่อง (.png)</button>
+      <p style="margin:0; font-size:11px; color:rgba(255,255,255,0.86); line-height:1.45;">
+        บันทึกรูปแล้วนำไปกดส่งในกลุ่ม LINE ได้เลย 💚<br />
+        <span style="opacity:0.76;">(มือถือ iPhone/iPad: แตะค้างที่รูปด้านบน → บันทึกไปยัง “รูปภาพ”)</span>
+      </p>
+      <button id="closeShareBottomBtn" type="button" class="sub-btn">ปิดหน้าต่าง</button>
+    </div>
+  </section>
+
+  <!-- ==================== SUPABASE LIVE LEADERBOARD MODAL ==================== -->
+  <section id="supabaseModal" class="modal-backdrop hidden" style="z-index: 65;">
+    <div class="glass-panel" style="width:100%; max-width:440px; padding:18px; display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:16px; color:#FFE082;">🌐 เชื่อม Supabase Live Leaderboard (~150 คน)</h3>
+        <button id="closeSupabaseBtn" type="button" class="util-btn" style="width:32px; height:32px;">✕</button>
       </div>
-      <button id="copyTextFallbackBtn" type="button" class="sub-btn" style="font-size:11px; opacity:0.88;">📝 คัดลอกข้อความคะแนนแทน</button>
+      <p style="margin:0; font-size:11.5px; color:rgba(255,255,255,0.88); line-height:1.45;">
+        ใส่ค่า <strong>Project URL</strong> และ <strong>Anon Public Key</strong> จากหน้า Supabase Project Settings → API (หลังจากรันไฟล์ <code>supabase-setup.sql</code> ใน SQL Editor แล้ว)
+      </p>
+      <div>
+        <label for="sbUrlInput" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px; color:#FFE082;">Supabase Project URL</label>
+        <input id="sbUrlInput" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="field-input" />
+      </div>
+      <div>
+        <label for="sbKeyInput" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px; color:#FFE082;">Supabase Anon Public Key</label>
+        <input id="sbKeyInput" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." class="field-input" />
+      </div>
+      <div id="sbStatusMsg" style="font-size:11px; font-weight:700; color:#81D4FA; min-height:16px;"></div>
+      <div style="display:grid; grid-template-columns:1.25fr 0.75fr; gap:8px;">
+        <button id="sbSaveBtn" type="button" class="line-btn" style="font-size:13px; padding:10px;">✅ ทดสอบ &amp; เชื่อมต่อ</button>
+        <button id="sbClearBtn" type="button" class="sub-btn" style="font-size:11px;">ใช้โหมด Local</button>
+      </div>
     </div>
   </section>
 
@@ -672,9 +720,22 @@
         department: 'department',
         selectedVehicle: 'selectedVehicle',
         personalBest: 'personalBest',
-        leaderboard: 'kubota_endless_mock_lb_v2',
+        leaderboard: 'kubota_endless_lb_v3_fresh',
         muted: 'kubota_endless_muted_v1',
+        resetFlag: 'kubota_lb_cleared_v3',
       };
+
+      // One-time cleanup of old mock/cached leaderboard entries so everyone starts fresh!
+      try {
+        if (!localStorage.getItem(STORAGE_KEYS.resetFlag)) {
+          localStorage.removeItem('kubota_endless_mock_lb_v1');
+          localStorage.removeItem('kubota_endless_mock_lb_v2');
+          localStorage.removeItem('kubota_dash_board_v1');
+          localStorage.removeItem(STORAGE_KEYS.leaderboard);
+          localStorage.setItem(STORAGE_KEYS.personalBest, '0');
+          localStorage.setItem(STORAGE_KEYS.resetFlag, '1');
+        }
+      } catch {}
 
       const VEHICLES = {
         tractor:   { id: 'tractor',   name: 'รถแทรกเตอร์ส้ม',  perk: 'สมดุล • ควบคุมง่าย',          lerpMult: 1.0,  pickupBonus: 0,    src: 'assets/vehicle_tractor.png',   drawH: 158 },
@@ -688,27 +749,8 @@
         { id: 3, title: 'ZONE 3: GREENHOUSE & FLOATING SOLAR', short: 'Zone 3: โซลาร์ & โรงเรือน', horizon: 'assets/horizon_zone3.jpg' },
       ];
 
-      // Realistic mock leaderboard using the EXACT 5 official departments
-      const MOCK_LEADERBOARD_SEED = [
-        { nickname: 'พี่ต้น',    department: 'KUBOTA FARM Department',          best_score: 34250, survival_time_sec: 256, max_combo: 5, zone_reached: 'OVERDRIVE' },
-        { nickname: 'น้องมิ้นท์', department: 'Carbon Neutrality Department',    best_score: 31800, survival_time_sec: 241, max_combo: 5, zone_reached: 'OVERDRIVE' },
-        { nickname: 'ปรีชา',     department: 'Corporate Branding and Social',   best_score: 29410, survival_time_sec: 224, max_combo: 5, zone_reached: 'OVERDRIVE' },
-        { nickname: 'ธนวัฒน์',   department: 'KUBOTA Solutions Department',     best_score: 27150, survival_time_sec: 205, max_combo: 5, zone_reached: 'OVERDRIVE' },
-        { nickname: 'มยุรี',     department: 'Strategic Partnership Management', best_score: 25200, survival_time_sec: 192, max_combo: 5, zone_reached: 'OVERDRIVE' },
-        { nickname: 'จักรกฤษณ์', department: 'KUBOTA FARM Department',          best_score: 23880, survival_time_sec: 178, max_combo: 4, zone_reached: 'Zone 3' },
-        { nickname: 'ศรัณยา',    department: 'Carbon Neutrality Department',    best_score: 22450, survival_time_sec: 166, max_combo: 4, zone_reached: 'Zone 3' },
-        { nickname: 'ชัยวัฒน์',  department: 'KUBOTA Solutions Department',     best_score: 18900, survival_time_sec: 151, max_combo: 4, zone_reached: 'Zone 3' },
-        { nickname: 'พลอยใส',   department: 'Corporate Branding and Social',   best_score: 15600, survival_time_sec: 132, max_combo: 4, zone_reached: 'Zone 3' },
-        { nickname: 'เจมส์',     department: 'Strategic Partnership Management', best_score: 12800, survival_time_sec: 118, max_combo: 3, zone_reached: 'Zone 2' },
-        { nickname: 'ก้อย',      department: 'KUBOTA FARM Department',          best_score: 10200, survival_time_sec: 102, max_combo: 3, zone_reached: 'Zone 2' },
-        { nickname: 'แนนซี่',    department: 'Carbon Neutrality Department',    best_score: 8450,  survival_time_sec: 91,  max_combo: 3, zone_reached: 'Zone 2' },
-        { nickname: 'โอม',       department: 'Corporate Branding and Social',   best_score: 6900,  survival_time_sec: 76,  max_combo: 2, zone_reached: 'Zone 2' },
-        { nickname: 'แบงค์',     department: 'KUBOTA Solutions Department',     best_score: 5200,  survival_time_sec: 63,  max_combo: 2, zone_reached: 'Zone 2' },
-        { nickname: 'แพรวา',    department: 'Strategic Partnership Management', best_score: 4100,  survival_time_sec: 54,  max_combo: 2, zone_reached: 'Zone 1' },
-        { nickname: 'น้ำหวาน',   department: 'Carbon Neutrality Department',    best_score: 3650,  survival_time_sec: 48,  max_combo: 2, zone_reached: 'Zone 1' },
-        { nickname: 'บีม',       department: 'KUBOTA FARM Department',          best_score: 2800,  survival_time_sec: 39,  max_combo: 1, zone_reached: 'Zone 1' },
-        { nickname: 'ป๊อป',      department: 'KUBOTA Solutions Department',     best_score: 2200,  survival_time_sec: 32,  max_combo: 1, zone_reached: 'Zone 1' },
-      ];
+      // Start completely clean with ZERO mock players!
+      const MOCK_LEADERBOARD_SEED = [];
 
       // ================================================================
       // 2. PRELOAD ASSETS
@@ -773,8 +815,46 @@
       const sfx = new SoundEngine();
 
       // ================================================================
-      // 4. MOCK LEADERBOARD (5 Official Departments!)
+      // 4. LEADERBOARD SERVICE (LOCAL + PHASE 3 SUPABASE LIVE SYNC!)
+      //    Paste your Supabase URL & Anon Key here before hosting so
+      //    ALL ~150 players connect automatically on first load, OR
+      //    click the LOCAL/LIVE badge inside the game to configure.
       // ================================================================
+      const DEFAULT_SUPABASE_CONFIG = {
+        url: '',      // e.g. 'https://abcdefghijkl.supabase.co'
+        anonKey: '',  // Project Settings -> API -> anon public key
+        table: 'leaderboard',
+      };
+      const SUPABASE_STORAGE_KEY = 'kubota_endless_supabase_v1';
+
+      function loadSbConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SUPABASE_STORAGE_KEY) || 'null');
+          if (saved && saved.url && saved.anonKey) {
+            return { url: saved.url.replace(/\/$/, ''), anonKey: saved.anonKey, table: DEFAULT_SUPABASE_CONFIG.table };
+          }
+        } catch {}
+        if (DEFAULT_SUPABASE_CONFIG.url && DEFAULT_SUPABASE_CONFIG.anonKey) {
+          return { ...DEFAULT_SUPABASE_CONFIG, url: DEFAULT_SUPABASE_CONFIG.url.replace(/\/$/, '') };
+        }
+        return { url: '', anonKey: '', table: DEFAULT_SUPABASE_CONFIG.table };
+      }
+
+      let sbConfig = loadSbConfig();
+      let lbMode = 'local'; // 'local' | 'live'
+      let sbPollTimer = null;
+
+      function isSbConfigured() { return Boolean(sbConfig.url && sbConfig.anonKey); }
+      function updateSyncBadges() {
+        const isLive = lbMode === 'live';
+        ['liveSyncBadge', 'startSyncBadge'].forEach((id) => {
+          const el = $(id); if (el) el.classList.toggle('live', isLive);
+        });
+        if ($('liveSyncLabel')) $('liveSyncLabel').textContent = isLive ? 'LIVE' : 'LOCAL';
+        if ($('startSyncLabel')) $('startSyncLabel').textContent = isLive ? 'LIVE SYNC' : 'LOCAL';
+        if ($('lbSyncHint')) $('lbSyncHint').textContent = isLive ? '🟢 เชื่อมต่อสด Supabase' : 'คลิกปุ่ม LOCAL เพื่อเชื่อมสด';
+      }
+
       const makeKey = (n, d) => `${String(n).trim().toLowerCase()}|${String(d).trim().toLowerCase()}`;
       function shortDept(d) { return DEPT_SHORT[d] || d; }
       function sortLb(list) {
@@ -796,18 +876,133 @@
         }
         return sortLb(Array.from(map.values()));
       }
-      function saveLbEntry(entry) {
-        let saved = [];
-        try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.leaderboard) || '[]'); if (!Array.isArray(saved)) saved = []; } catch {}
-        const k = makeKey(entry.nickname, entry.department);
-        const idx = saved.findIndex((r) => makeKey(r.nickname, r.department) === k);
-        if (idx >= 0) {
-          if (entry.best_score > saved[idx].best_score || (entry.best_score === saved[idx].best_score && entry.survival_time_sec > saved[idx].survival_time_sec)) {
-            saved[idx] = { ...entry, updated_at: new Date().toISOString() };
+
+      async function fetchRemoteLb() {
+        if (!isSbConfigured()) {
+          lbMode = 'local';
+          lbData = loadLb();
+          updateSyncBadges();
+          return false;
+        }
+        try {
+          const url = `${sbConfig.url}/rest/v1/${sbConfig.table}?select=nickname,department,best_score,survival_time_sec,max_combo,zone_reached&order=best_score.desc,survival_time_sec.desc&limit=250`;
+          const res = await fetch(url, {
+            headers: { apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}` },
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          lbMode = 'live';
+          lbData = sortLb(rows.map((r) => ({
+            nickname: r.nickname,
+            department: r.department,
+            best_score: Number(r.best_score) || 0,
+            survival_time_sec: Number(r.survival_time_sec) || 0,
+            max_combo: Number(r.max_combo) || 1,
+            zone_reached: r.zone_reached || 'Zone 1',
+          })));
+          updateSyncBadges();
+          if (game.screen === 'start') renderAllPlayersLb($('startLbList'), false);
+          else if (game.screen === 'playing') renderLiveLb(true);
+          else if (game.screen === 'gameover') {
+            renderAllPlayersLb($('goLbList'), true);
+            const r = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
+            $('goRankText').textContent = `อันดับของคุณ: #${r} / ${lbData.length} คน`;
+            $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
           }
-        } else saved.push({ ...entry, updated_at: new Date().toISOString() });
-        localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(saved));
-        lbData = loadLb();
+          return true;
+        } catch (err) {
+          console.warn('Supabase fetch failed (using local fallback):', err);
+          lbMode = 'local';
+          lbData = loadLb();
+          updateSyncBadges();
+          return false;
+        }
+      }
+
+      async function saveLbEntry(entry) {
+        // Always save to localStorage backup first
+        try {
+          let saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.leaderboard) || '[]');
+          if (!Array.isArray(saved)) saved = [];
+          const k = makeKey(entry.nickname, entry.department);
+          const idx = saved.findIndex((r) => makeKey(r.nickname, r.department) === k);
+          if (idx >= 0) {
+            if (entry.best_score > saved[idx].best_score || (entry.best_score === saved[idx].best_score && entry.survival_time_sec > saved[idx].survival_time_sec)) {
+              saved[idx] = { ...entry, updated_at: new Date().toISOString() };
+            }
+          } else saved.push({ ...entry, updated_at: new Date().toISOString() });
+          localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(saved));
+        } catch {}
+
+        if (!isSbConfigured()) {
+          lbData = loadLb();
+          return;
+        }
+
+        // Basic anti-cheat sanity cap matching supabase-setup.sql
+        if (entry.best_score > entry.survival_time_sec * 1800 + 2500) {
+          console.warn('Score failed sanity check, skipping remote submit.');
+          return;
+        }
+
+        try {
+          const playerKey = makeKey(entry.nickname, entry.department);
+          const checkRes = await fetch(
+            `${sbConfig.url}/rest/v1/${sbConfig.table}?player_key=eq.${encodeURIComponent(playerKey)}&select=best_score,survival_time_sec`,
+            { headers: { apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}` } }
+          );
+          const existing = checkRes.ok ? await checkRes.json() : [];
+
+          if (existing.length > 0) {
+            const curScore = Number(existing[0].best_score) || 0;
+            const curTime = Number(existing[0].survival_time_sec) || 0;
+            if (entry.best_score > curScore || (entry.best_score === curScore && entry.survival_time_sec > curTime)) {
+              await fetch(`${sbConfig.url}/rest/v1/${sbConfig.table}?player_key=eq.${encodeURIComponent(playerKey)}`, {
+                method: 'PATCH',
+                headers: {
+                  apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}`,
+                  'Content-Type': 'application/json', Prefer: 'return=minimal',
+                },
+                body: JSON.stringify({
+                  best_score: entry.best_score,
+                  survival_time_sec: entry.survival_time_sec,
+                  max_combo: entry.max_combo,
+                  zone_reached: entry.zone_reached,
+                  updated_at: new Date().toISOString(),
+                }),
+              });
+            }
+          } else {
+            await fetch(`${sbConfig.url}/rest/v1/${sbConfig.table}`, {
+              method: 'POST',
+              headers: {
+                apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}`,
+                'Content-Type': 'application/json', Prefer: 'return=minimal',
+              },
+              body: JSON.stringify({
+                player_key: playerKey,
+                nickname: entry.nickname.trim(),
+                department: entry.department,
+                best_score: entry.best_score,
+                survival_time_sec: entry.survival_time_sec,
+                max_combo: entry.max_combo,
+                zone_reached: entry.zone_reached,
+                updated_at: new Date().toISOString(),
+              }),
+            });
+          }
+          await fetchRemoteLb();
+        } catch (err) {
+          console.warn('Supabase submit failed:', err);
+          if (lbMode !== 'live') lbData = loadLb();
+        }
+      }
+
+      function startSbPolling() {
+        if (sbPollTimer) clearInterval(sbPollTimer);
+        sbPollTimer = setInterval(() => {
+          if (isSbConfigured()) fetchRemoteLb();
+        }, 12000);
       }
       function getPlayerBest(nick, dept) {
         if (!nick) return 0;
@@ -919,6 +1114,9 @@
       // 7. FLOW
       // ================================================================
       function startGame() {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
         sfx.unlock();
         game.screen = 'playing'; game.elapsed = 0; game.score = 0;
         game.lives = DIFFICULTY_CONFIG.startingLives;
@@ -950,45 +1148,69 @@
         else if (game.screen === 'paused') { game.screen = 'playing'; $('pauseScreen').classList.add('hidden'); }
       }
 
+      let goLockTimer = null;
       function endGame() {
         if (game.screen === 'gameover') return;
         game.screen = 'gameover';
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+
+        // Show Game Over screen IMMEDIATELY & guard against ghost-taps for 700ms!
+        const goScreen = $('gameOverScreen');
+        goScreen.classList.add('locked');
+        $('hudLayer').classList.add('hidden');
+        $('pauseScreen').classList.add('hidden');
+        $('startScreen').classList.add('hidden');
+        goScreen.classList.remove('hidden');
+        clearTimeout(goLockTimer);
+        goLockTimer = setTimeout(() => goScreen.classList.remove('locked'), 700);
+
         const survivalTimeSec = Math.round(game.elapsed);
         const isNewBest = game.score > player.personalBest;
         game.lastRunNewBest = isNewBest;
         if (isNewBest) {
           player.personalBest = game.score;
-          localStorage.setItem(STORAGE_KEYS.personalBest, String(player.personalBest));
+          try { localStorage.setItem(STORAGE_KEYS.personalBest, String(player.personalBest)); } catch {}
         }
 
         console.log({ survivalTimeSec, score: game.score, maxCombo: game.maxMultiplier, zoneReached: game.highestZoneLabel, hitTimestamps: [...game.hitTimestamps] });
 
+        // Update UI immediately with local stats first
+        try {
+          const localRank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
+          $('goEmoji').textContent = isNewBest ? '🏆' : '🎉';
+          $('goNewBestBadge').classList.toggle('hidden', !isNewBest);
+          $('goScore').textContent = game.score.toLocaleString();
+          $('goTime').textContent = fmtTime(game.elapsed);
+          $('goBest').textContent = player.personalBest.toLocaleString();
+          $('goMaxCombo').textContent = `x${game.maxMultiplier}`;
+          $('goZone').textContent = game.highestZoneLabel;
+          $('goRankText').textContent = `อันดับของคุณ: #${localRank} / ${lbData.length} คน`;
+          $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
+          $('goStatRice').textContent = game.stats.rice;
+          $('goStatLeaf').textContent = game.stats.leaf;
+          $('goStatStar').textContent = game.stats.star;
+          $('goStatSpray').textContent = game.stats.spray;
+          $('goStatClean').textContent = game.stats.clean;
+          renderAllPlayersLb($('goLbList'), true);
+        } catch (err) { console.warn('GameOver render error:', err); }
+
+        // Save locally + sync to Supabase live leaderboard in background
         saveLbEntry({
           nickname: player.nickname, department: player.department,
           best_score: game.score, survival_time_sec: survivalTimeSec,
           max_combo: game.maxMultiplier, zone_reached: game.highestZoneLabel,
+        }).then(() => {
+          try {
+            const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
+            $('goRankText').textContent = `อันดับของคุณ: #${rank} / ${lbData.length} คน`;
+            $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
+            renderAllPlayersLb($('goLbList'), true);
+          } catch {}
         });
 
-        const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-        $('goEmoji').textContent = isNewBest ? '🏆' : '🎉';
-        $('goNewBestBadge').classList.toggle('hidden', !isNewBest);
-        $('goScore').textContent = game.score.toLocaleString();
-        $('goTime').textContent = fmtTime(game.elapsed);
-        $('goBest').textContent = player.personalBest.toLocaleString();
-        $('goMaxCombo').textContent = `x${game.maxMultiplier}`;
-        $('goZone').textContent = game.highestZoneLabel;
-        $('goRankText').textContent = `อันดับของคุณ: #${rank} / ${lbData.length} คน`;
-        $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
-        $('goStatRice').textContent = game.stats.rice;
-        $('goStatLeaf').textContent = game.stats.leaf;
-        $('goStatStar').textContent = game.stats.star;
-        $('goStatSpray').textContent = game.stats.spray;
-        $('goStatClean').textContent = game.stats.clean;
-
-        renderAllPlayersLb($('goLbList'), true);
-        $('hudLayer').classList.add('hidden');
-        $('gameOverScreen').classList.remove('hidden');
-        sfx.over(isNewBest);
+        try { sfx.over(isNewBest); } catch {}
         if (isNewBest) launchConfetti();
       }
 
@@ -2174,6 +2396,10 @@
 
       function renderAllPlayersLb(container, showTime = false) {
         container.innerHTML = '';
+        if (lbData.length === 0) {
+          container.innerHTML = '<div style="text-align:center; padding:26px 12px; font-size:12px; color:rgba(255,255,255,0.78); line-height:1.5;">🌱 ยังไม่มีคะแนน<br />เล่นเป็นคนแรกของบริษัทเลย! 🚜</div>';
+          return;
+        }
         const myK = makeKey(player.nickname, player.department);
         lbData.forEach((entry, idx) => {
           const rank = idx + 1, isMe = player.nickname && makeKey(entry.nickname, entry.department) === myK;
@@ -2303,56 +2529,61 @@
       $('retryBtn').addEventListener('click', startGame);
       $('menuBtn').addEventListener('click', () => { stopConfetti(); game.screen = 'start'; $('gameOverScreen').classList.add('hidden'); $('startScreen').classList.remove('hidden'); renderStart(); });
 
-      // Share Card Actions (LINE friendly!)
+      // Save Score Card Image Actions (Download PNG to device -> share manually in LINE)
       $('openShareCardBtn').addEventListener('click', openShareModal);
       $('closeShareBtn').addEventListener('click', () => $('shareModal').classList.add('hidden'));
-      $('nativeShareBtn').addEventListener('click', async () => {
-        const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-        const shareText = `🚜 KUBOTA FARM: ENDLESS DASH!\n${player.nickname} (${player.department})\nคะแนน: ${game.score.toLocaleString()} PTS | อันดับ #${rank}/${lbData.length}`;
-        try {
-          if (game.lastShareBlob && navigator.canShare) {
-            const file = new File([game.lastShareBlob], 'kubota-farm-score.png', { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({ files: [file], title: 'KUBOTA FARM: ENDLESS DASH', text: shareText });
-              return;
-            }
-          }
-          if (navigator.share) {
-            await navigator.share({ title: 'KUBOTA FARM: ENDLESS DASH', text: shareText });
-            return;
-          }
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-        // Fallback: download PNG so user can drop it straight into LINE
-        if (game.lastShareDataUrl) {
-          const a = document.createElement('a'); a.href = game.lastShareDataUrl; a.download = 'kubota-farm-score.png'; a.click();
-          showToast('บันทึกรูปแล้ว! กดส่งเข้ากลุ่ม LINE ได้เลย 💚');
-        }
-      });
+      $('closeShareBottomBtn').addEventListener('click', () => $('shareModal').classList.add('hidden'));
       $('downloadCardBtn').addEventListener('click', () => {
         if (!game.lastShareDataUrl) return;
-        const a = document.createElement('a'); a.href = game.lastShareDataUrl; a.download = `kubota-score-${game.score}.png`; a.click();
-        showToast('บันทึกรูปคะแนนแล้ว! ⬇️');
+        const safeName = (player.nickname || 'player').replace(/[^\wก-๙-]/g, '_');
+        const a = document.createElement('a');
+        a.href = game.lastShareDataUrl;
+        a.download = `kubota-score-${safeName}-${game.score}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('บันทึกรูปลงเครื่องแล้ว! นำไปส่งในกลุ่ม LINE ได้เลย 💚');
       });
-      $('copyCardImgBtn').addEventListener('click', async () => {
-        try {
-          if (game.lastShareBlob && window.ClipboardItem) {
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': game.lastShareBlob })]);
-            showToast('คัดลอกรูปแล้ว! กด Ctrl+V วางใน LINE ได้เลย 📋');
-            return;
-          }
-        } catch {}
-        showToast('เบราว์เซอร์นี้ไม่รองรับคัดลอกรูป — กดบันทึกรูปแทนนะครับ!');
+
+      // Supabase Live Leaderboard Config Modal Wiring
+      function openSupabaseModal() {
+        $('sbUrlInput').value = sbConfig.url || '';
+        $('sbKeyInput').value = sbConfig.anonKey || '';
+        $('sbStatusMsg').textContent = lbMode === 'live'
+          ? `🟢 เชื่อมต่อ Supabase LIVE แล้ว! (${lbData.length} ผู้เล่น)`
+          : '🟡 ขณะนี้อยู่ในโหมด Local / Demo';
+        $('supabaseModal').classList.remove('hidden');
+      }
+      $('liveSyncBadge').addEventListener('click', openSupabaseModal);
+      $('startSyncBadge').addEventListener('click', openSupabaseModal);
+      $('closeSupabaseBtn').addEventListener('click', () => $('supabaseModal').classList.add('hidden'));
+      $('sbSaveBtn').addEventListener('click', async () => {
+        const u = $('sbUrlInput').value.trim().replace(/\/$/, '');
+        const k = $('sbKeyInput').value.trim();
+        if (!u || !k) { $('sbStatusMsg').textContent = '⚠️ กรุณากรอกทั้ง URL และ Anon Key'; return; }
+        $('sbStatusMsg').textContent = '⏳ กำลังทดสอบเชื่อมต่อ...';
+        sbConfig = { url: u, anonKey: k, table: DEFAULT_SUPABASE_CONFIG.table };
+        localStorage.setItem(SUPABASE_STORAGE_KEY, JSON.stringify({ url: u, anonKey: k }));
+        const ok = await fetchRemoteLb();
+        if (ok) {
+          $('sbStatusMsg').textContent = `✅ เชื่อมต่อสำเร็จ! ดึงได้ ${lbData.length} รายการ`;
+          showToast('🟢 เชื่อมต่อ Supabase Live แล้ว!');
+          setTimeout(() => $('supabaseModal').classList.add('hidden'), 700);
+        } else {
+          $('sbStatusMsg').textContent = '❌ เชื่อมต่อไม่สำเร็จ — เช็ก URL / Key หรือรัน supabase-setup.sql ก่อนครับ';
+        }
       });
-      $('copyTextFallbackBtn').addEventListener('click', async () => {
-        const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-        const txt = `🚜 KUBOTA FARM: ENDLESS DASH!\n${player.nickname} (${player.department})\nคะแนน: ${game.score.toLocaleString()} PTS | เวลา: ${fmtTime(game.elapsed)}\nถึง: ${game.highestZoneLabel} | อันดับ #${rank}/${lbData.length}`;
-        try { await navigator.clipboard.writeText(txt); showToast('คัดลอกข้อความเรียบร้อย! 🎉'); } catch { showToast(`คะแนน: ${game.score.toLocaleString()} PTS!`); }
+      $('sbClearBtn').addEventListener('click', () => {
+        localStorage.removeItem(SUPABASE_STORAGE_KEY);
+        sbConfig = { url: '', anonKey: '', table: DEFAULT_SUPABASE_CONFIG.table };
+        lbMode = 'local'; lbData = loadLb();
+        updateSyncBadges(); renderStart(); renderLiveLb(true);
+        $('supabaseModal').classList.add('hidden');
+        showToast('กลับสู่โหมด Local แล้ว');
       });
 
       function loop(now) { const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; update(dt); draw(); requestAnimationFrame(loop); }
-      initButterflies(); renderStart(); requestAnimationFrame(loop);
+      initButterflies(); updateSyncBadges(); renderStart(); fetchRemoteLb(); startSbPolling(); requestAnimationFrame(loop);
     })();
   </script>
 </body>
