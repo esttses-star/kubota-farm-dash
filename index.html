@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -377,7 +377,7 @@
     <div class="hud-tc">
       <div class="glass-panel zone-stepper">
         <div id="hudZoneTitle" style="font-family:'Fredoka','Prompt',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.03em; color:#FFE082; text-align:center;">
-          ZONE 1: RICE PADDY (นาข้าว)
+          ZONE 1: RICE PADDY
         </div>
         <div class="zone-nodes">
           <div id="zn1" class="z-node active"><div class="z-circle">🌾</div><span>Rice Paddy</span></div>
@@ -402,8 +402,8 @@
         </div>
       </div>
       <div class="util-col">
-        <button id="pauseBtn" type="button" class="util-btn" title="หยุดชั่วคราว (P)">⏸</button>
-        <button id="soundBtn" type="button" class="util-btn" title="เปิด/ปิดเสียง">🔊</button>
+        <button id="pauseBtn" type="button" class="util-btn" title="Pause (P)">⏸</button>
+        <button id="soundBtn" type="button" class="util-btn" title="Mute / Unmute">🔊</button>
         <button id="mobileLbBtn" type="button" class="util-btn mobile-lb-toggle" title="Leaderboard">🏆</button>
       </div>
     </div>
@@ -413,32 +413,32 @@
         <div style="font-family:'Fredoka','Prompt',sans-serif; font-size:13.5px; font-weight:700; color:#FFE082; display:flex; align-items:center; gap:5px;">
           <span>🏆</span><span>LEADERBOARD</span>
         </div>
-        <button id="liveSyncBadge" type="button" class="sync-badge" title="คลิกเพื่อตั้งค่า Supabase Live Leaderboard">
+        <button id="liveSyncBadge" type="button" class="sync-badge" title="Configure Supabase Live Leaderboard">
           <span class="sync-dot"></span>
           <span id="liveSyncLabel">LOCAL</span>
         </button>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:rgba(255,255,255,0.72); margin-top:-3px;">
         <span id="lbCountTag">ALL 18 PLAYERS</span>
-        <span id="lbSyncHint">โหมด Local</span>
+        <span id="lbSyncHint">Local Mode</span>
       </div>
       <div class="lb-tabs">
-        <button id="tabPlayers" type="button" class="lb-tab active">ทุกคน (All)</button>
-        <button id="tabTeams" type="button" class="lb-tab">แผนก (5 ทีม)</button>
+        <button id="tabPlayers" type="button" class="lb-tab active">All Players</button>
+        <button id="tabTeams" type="button" class="lb-tab">Departments</button>
       </div>
       <div id="liveLbList" class="lb-scroll"></div>
-      <div id="lbMyCard" class="lb-me-footer" title="คลิกเพื่อเลื่อนไปที่อันดับของคุณ">
+      <div id="lbMyCard" class="lb-me-footer" title="Click to jump to your rank">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11.5px; font-weight:800;">
           <span id="lbMyLine" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">#19 YOU</span>
           <span id="lbMyPts" style="font-family:'Fredoka',sans-serif; color:#FFF9C4;">0 PTS</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px; font-size:9.5px; font-weight:600; color:#FFF3E0;">
           <span id="lbGapText">YOUR BEST: 0 PTS</span>
-          <span style="opacity:0.9;">คลิกดูแถวฉัน ↓</span>
+          <span style="opacity:0.9;">Jump to me ↓</span>
         </div>
       </div>
       <div id="lbRankFooter" style="text-align:center; font-size:10px; font-weight:700; color:rgba(255,255,255,0.85);">
-        เลื่อนดูได้ครบทุกคน • YOUR RANK: #19 / 19
+        Scroll to view all • YOUR RANK: #19 / 19
       </div>
     </aside>
 
@@ -447,11 +447,11 @@
       <button id="btnLeft" type="button" class="steer-btn">
         <span>◀</span><span class="key-cap">A</span>
         <span class="steer-label-desktop">/ SWIPE LEFT</span>
-        <span class="steer-label-mobile">ซ้าย</span>
+        <span class="steer-label-mobile">LEFT</span>
       </button>
       <button id="btnRight" type="button" class="steer-btn">
         <span class="steer-label-desktop">SWIPE RIGHT /</span>
-        <span class="steer-label-mobile">ขวา</span>
+        <span class="steer-label-mobile">RIGHT</span>
         <span class="key-cap">D</span><span>▶</span>
       </button>
     </div>
@@ -478,52 +478,53 @@
           <div class="brand-mark">Kubota Farm Thailand</div>
           <h1 class="title-3d title-3d-start" style="font-size:32px; margin:2px 0 4px;">KUBOTA FARM:<br />ENDLESS DASH</h1>
           <p style="margin:0; font-size:12px; color:rgba(255,255,255,0.92); line-height:1.45;">
-            ซิ่งมุมมอง 3D ผ่านนาข้าว พืชไร่ โซลาร์ &amp; โรงเรือน<br />
-            กด <strong style="color:#81D4FA;">💧 ฉีดน้ำดับควัน / ดูดไอเทมรอบคัน!</strong> ลุยถึง <strong style="color:#FFE082;">3:00+ OVERDRIVE!</strong>
+            3D farm runner through Rice Paddy, Field Crops &amp; Solar Eco Zones!<br />
+            Tap <strong style="color:#81D4FA;">💧 Eco-Mist to clear smoke &amp; grab items!</strong> Push past <strong style="color:#FFE082;">3:00+ OVERDRIVE!</strong>
           </p>
         </div>
 
         <form id="startForm" style="display:flex; flex-direction:column; gap:10px;">
           <div>
-            <label for="inputNickname" style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px; color:#FFE082;">ชื่อเล่น (Nickname) *</label>
-            <input id="inputNickname" type="text" maxlength="22" required placeholder="เช่น Somchai / น้องส้ม" class="field-input" />
+            <label for="inputNickname" style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px; color:#FFE082;">Nickname *</label>
+            <input id="inputNickname" type="text" maxlength="22" required placeholder="e.g. Somchai / Alex" class="field-input" />
           </div>
           <div>
-            <label for="inputDepartment" style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px; color:#FFE082;">แผนก / Department *</label>
+            <label for="inputDepartment" style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px; color:#FFE082;">Department / Team *</label>
             <select id="inputDepartment" class="field-input">
               <option value="KUBOTA FARM Department">1. KUBOTA FARM Department</option>
               <option value="Carbon Neutrality Department">2. Carbon Neutrality Department</option>
               <option value="Corporate Branding and Social">3. Corporate Branding and Social</option>
               <option value="KUBOTA Solutions Department">4. KUBOTA Solutions Department</option>
               <option value="Strategic Partnership Management">5. Strategic Partnership Management</option>
+              <option value="Others">6. Others</option>
             </select>
           </div>
 
           <div>
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-              <span style="font-size:11.5px; font-weight:700; color:#FFE082;">เลือกพาหนะคู่ใจ (Select Vehicle)</span>
-              <span id="vehiclePerkText" style="font-size:10.5px; font-weight:700; color:#81D4FA;">สมดุล • ควบคุมง่าย</span>
+              <span style="font-size:11.5px; font-weight:700; color:#FFE082;">Select Vehicle</span>
+              <span id="vehiclePerkText" style="font-size:10.5px; font-weight:700; color:#81D4FA;">Balanced • Easy control</span>
             </div>
             <div class="veh-grid">
               <button type="button" class="veh-card selected" data-vehicle="tractor">
                 <img src="assets/vehicle_tractor.png" alt="Orange Tractor" />
-                <div style="font-size:10.5px; font-weight:700;">แทรกเตอร์ส้ม</div>
-                <div style="font-size:9px; color:rgba(255,255,255,0.78);">สมดุล</div>
+                <div style="font-size:10.5px; font-weight:700;">Orange Tractor</div>
+                <div style="font-size:9px; color:rgba(255,255,255,0.78);">Balanced</div>
               </button>
               <button type="button" class="veh-card" data-vehicle="harvester">
                 <img src="assets/vehicle_harvester.png" alt="Mini Combine Harvester" />
-                <div style="font-size:10.5px; font-weight:700;">รถเกี่ยวข้าวจิ๋ว</div>
-                <div style="font-size:9px; color:#A5D6A7;">เก็บกว้าง +16%</div>
+                <div style="font-size:10.5px; font-weight:700;">Mini Harvester</div>
+                <div style="font-size:9px; color:#A5D6A7;">Wider pickup +16%</div>
               </button>
               <button type="button" class="veh-card" data-vehicle="drone">
                 <img src="assets/vehicle_drone.png" alt="Smart Agri-Drone" />
-                <div style="font-size:10.5px; font-weight:700;">โดรนเกษตร</div>
-                <div style="font-size:9px; color:#81D4FA;">เลี้ยวไว!</div>
+                <div style="font-size:10.5px; font-weight:700;">Agri-Drone</div>
+                <div style="font-size:9px; color:#81D4FA;">Snappy steer!</div>
               </button>
             </div>
           </div>
 
-          <button type="submit" class="cta-btn">▶ กดเริ่มเล่นเลย! (START GAME)</button>
+          <button type="submit" class="cta-btn">▶ START GAME</button>
         </form>
 
         <div style="display:flex; flex-wrap:wrap; gap:4px;">
@@ -534,14 +535,14 @@
           <span class="item-chip" style="border-color:#FFE082; color:#FFE082;">💎 +350</span>
           <span class="item-chip" style="border-color:#FFAB40; color:#FFAB40;">⚡ Turbo</span>
           <span class="item-chip" style="border-color:#90CAF9; color:#90CAF9;">🧲 Magnet</span>
-          <span class="item-chip" style="border-color:#81D4FA; color:#E1F5FE;">💦 กดปุ่มน้ำดับควัน + เก็บของรอบคัน!</span>
+          <span class="item-chip" style="border-color:#81D4FA; color:#E1F5FE;">💦 Tap 💧 to clear smoke &amp; pull items!</span>
         </div>
       </div>
 
       <div class="modal-divider">
         <div style="display:flex; align-items:center; justify-content:space-between;">
-          <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 Leaderboard (เลื่อนดูได้ทุกคน)</span>
-          <button id="startSyncBadge" type="button" class="sync-badge" title="คลิกเพื่อตั้งค่า Supabase Live Leaderboard">
+          <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 Leaderboard (Scroll for all)</span>
+          <button id="startSyncBadge" type="button" class="sync-badge" title="Configure Supabase Live Leaderboard">
             <span class="sync-dot"></span>
             <span id="startSyncLabel">LOCAL</span>
           </button>
@@ -550,7 +551,7 @@
         <div class="lb-me-footer" style="display:flex; align-items:center; justify-content:space-between; cursor:default; margin-top:auto;">
           <div style="min-width:0; padding-right:8px;">
             <div style="font-size:9px; font-weight:700; color:#FFF3E0;">YOUR PERSONAL BEST</div>
-            <div id="startBestWho" style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ยังไม่ได้เริ่มเล่น</div>
+            <div id="startBestWho" style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ready to play</div>
           </div>
           <div id="startBestVal" style="font-family:'Fredoka',sans-serif; font-size:24px; font-weight:700; color:#FFF9C4;">0</div>
         </div>
@@ -563,11 +564,11 @@
     <div class="glass-panel" style="width:100%; max-width:300px; padding:22px; text-align:center;">
       <div style="font-size:40px; line-height:1; margin-bottom:6px;">⏸️</div>
       <h2 style="font-family:'Fredoka',sans-serif; margin:0; font-size:24px; color:#FFE082;">PAUSED</h2>
-      <p style="font-size:12px; color:rgba(255,255,255,0.8); margin:4px 0 16px;">พักเครื่องชั่วคราว</p>
+      <p style="font-size:12px; color:rgba(255,255,255,0.8); margin:4px 0 16px;">Take a quick farm break</p>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button id="resumeBtn" type="button" class="cta-btn" style="font-size:15px; padding:10px;">▶ เล่นต่อ (Resume)</button>
-        <button id="pauseRetryBtn" type="button" class="sub-btn">🔄 เริ่มรอบใหม่</button>
-        <button id="pauseMenuBtn" type="button" class="sub-btn">🏠 กลับหน้าแรก</button>
+        <button id="resumeBtn" type="button" class="cta-btn" style="font-size:15px; padding:10px;">▶ Resume</button>
+        <button id="pauseRetryBtn" type="button" class="sub-btn">🔄 Restart Run</button>
+        <button id="pauseMenuBtn" type="button" class="sub-btn">🏠 Back to Menu</button>
       </div>
     </div>
   </section>
@@ -624,7 +625,7 @@
 
         <!-- Zone + Item Summary (compact single row) -->
         <div style="display:flex; flex-direction:column; gap:5px; padding:7px 10px; border-radius:13px; background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18);">
-          <div id="goZone" style="font-size:11.5px; font-weight:700; color:#A5D6A7;">ไปถึง: Zone 1: นาข้าว</div>
+          <div id="goZone" style="font-size:11.5px; font-weight:700; color:#A5D6A7;">Reached: Zone 1: Rice Paddy</div>
           <div style="display:flex; justify-content:space-around; font-size:11.5px; font-weight:700;">
             <span>🌾 <span id="goStatRice">0</span></span>
             <span>🍃 <span id="goStatLeaf">0</span></span>
@@ -635,14 +636,14 @@
         </div>
 
         <div style="font-size:11px; font-weight:700; color:#FFE082; padding:4px 10px; border-radius:999px; background:rgba(255,193,7,0.16); border:1px dashed rgba(255,224,130,0.6);">
-          📸 แคปหน้าจอนี้ส่งเข้ากลุ่ม LINE ได้เลย!
+          📸 Screenshot this card to share in LINE!
         </div>
 
         <div style="display:flex; flex-direction:column; gap:7px;">
-          <button id="retryBtn" type="button" class="cta-btn" style="padding:11px 14px; font-size:16px;">🔄 เล่นอีกครั้ง! (RETRY)</button>
+          <button id="retryBtn" type="button" class="cta-btn" style="padding:11px 14px; font-size:16px;">🔄 PLAY AGAIN (RETRY)</button>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
-            <button id="goShowLbBtn" type="button" class="sub-btn go-mobile-lb-btn" style="border-color:#FFE082; color:#FFE082;">🏆 ดูอันดับทั้งหมด</button>
-            <button id="menuBtn" type="button" class="sub-btn" style="grid-column: span 1;">🚜 เปลี่ยนรถ / ชื่อ</button>
+            <button id="goShowLbBtn" type="button" class="sub-btn go-mobile-lb-btn" style="border-color:#FFE082; color:#FFE082;">🏆 Full Leaderboard</button>
+            <button id="menuBtn" type="button" class="sub-btn" style="grid-column: span 1;">🚜 Change Vehicle / Name</button>
           </div>
         </div>
       </div>
@@ -650,11 +651,11 @@
       <!-- Right: Full Scrollable Live Leaderboard -->
       <div class="modal-divider go-lb-col">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-          <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 อันดับทั้งหมด (เลื่อนดูได้ทุกคน)</span>
-          <span id="goPlayersCount" style="font-size:10.5px; font-weight:700; color:rgba(255,255,255,0.75);">0 คน</span>
+          <span style="font-family:'Fredoka','Prompt',sans-serif; font-size:14px; font-weight:700; color:#FFE082;">🏆 All Rankings (Scroll)</span>
+          <span id="goPlayersCount" style="font-size:10.5px; font-weight:700; color:rgba(255,255,255,0.75);">0 Players</span>
         </div>
         <div id="goLbList" class="lb-scroll" style="max-height:420px;"></div>
-        <button id="goHideLbBtn" type="button" class="sub-btn go-lb-back-btn" style="justify-content:center;">← กลับไปหน้าสรุปคะแนน</button>
+        <button id="goHideLbBtn" type="button" class="sub-btn go-lb-back-btn" style="justify-content:center;">← Back to Score Card</button>
       </div>
     </div>
   </section>
@@ -663,11 +664,11 @@
   <section id="supabaseModal" class="modal-backdrop hidden" style="z-index: 65;">
     <div class="glass-panel" style="width:100%; max-width:440px; padding:18px; display:flex; flex-direction:column; gap:10px;">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:16px; color:#FFE082;">🌐 เชื่อม Supabase Live Leaderboard (~150 คน)</h3>
+        <h3 style="margin:0; font-family:'Fredoka','Prompt',sans-serif; font-size:16px; color:#FFE082;">🌐 Supabase Live Leaderboard (~150 Players)</h3>
         <button id="closeSupabaseBtn" type="button" class="util-btn" style="width:32px; height:32px;">✕</button>
       </div>
       <p style="margin:0; font-size:11.5px; color:rgba(255,255,255,0.88); line-height:1.45;">
-        ใส่ค่า <strong>Project URL</strong> และ <strong>Anon Public Key</strong> จากหน้า Supabase Project Settings → API (หลังจากรันไฟล์ <code>supabase-setup.sql</code> ใน SQL Editor แล้ว)
+        Enter your <strong>Project URL</strong> and <strong>Anon / Publishable Public Key</strong> from Supabase Project Settings → API (after running <code>supabase-setup.sql</code> in SQL Editor).
       </p>
       <div>
         <label for="sbUrlInput" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px; color:#FFE082;">Supabase Project URL</label>
@@ -679,14 +680,14 @@
       </div>
       <div id="sbStatusMsg" style="font-size:11px; font-weight:700; color:#81D4FA; min-height:16px;"></div>
       <div style="display:grid; grid-template-columns:1.25fr 0.75fr; gap:8px;">
-        <button id="sbSaveBtn" type="button" class="line-btn" style="font-size:13px; padding:10px;">✅ ทดสอบ &amp; เชื่อมต่อ</button>
-        <button id="sbClearBtn" type="button" class="sub-btn" style="font-size:11px;">ใช้โหมด Local</button>
+        <button id="sbSaveBtn" type="button" class="line-btn" style="font-size:13px; padding:10px;">✅ Test &amp; Connect</button>
+        <button id="sbClearBtn" type="button" class="sub-btn" style="font-size:11px;">Use Local Mode</button>
       </div>
     </div>
   </section>
 
   <canvas id="confettiCanvas" class="hidden"></canvas>
-  <div id="toast">คัดลอกเรียบร้อย!</div>
+  <div id="toast">Copied!</div>
 
   <script>
     (() => {
@@ -735,6 +736,7 @@
         'Corporate Branding and Social',
         'KUBOTA Solutions Department',
         'Strategic Partnership Management',
+        'Others',
       ];
 
       const DEPT_SHORT = {
@@ -743,6 +745,7 @@
         'Corporate Branding and Social': 'Corp. Branding',
         'KUBOTA Solutions Department': 'KUBOTA Solutions',
         'Strategic Partnership Management': 'Strategic Partner',
+        'Others': 'Others',
       };
 
       const STORAGE_KEYS = {
@@ -768,15 +771,15 @@
       } catch {}
 
       const VEHICLES = {
-        tractor:   { id: 'tractor',   name: 'รถแทรกเตอร์ส้ม',  perk: 'สมดุล • ควบคุมง่าย',          lerpMult: 1.0,  pickupBonus: 0,    src: 'assets/vehicle_tractor.png',   drawH: 158 },
-        harvester: { id: 'harvester', name: 'รถเกี่ยวข้าวจิ๋ว', perk: 'รัศมีเก็บของกว้างขึ้น +16%!', lerpMult: 0.96, pickupBonus: 0.18, src: 'assets/vehicle_harvester.png', drawH: 156 },
-        drone:     { id: 'drone',     name: 'โดรนเกษตร',       perk: 'เปลี่ยนเลนไวฉับพลัน!',        lerpMult: 1.45, pickupBonus: 0.04, src: 'assets/vehicle_drone.png',     drawH: 112 },
+        tractor:   { id: 'tractor',   name: 'Orange Tractor', perk: 'Balanced • Easy control', lerpMult: 1.0,  pickupBonus: 0,    src: 'assets/vehicle_tractor.png',   drawH: 158 },
+        harvester: { id: 'harvester', name: 'Mini Harvester', perk: 'Wider pickup radius +16%!', lerpMult: 0.96, pickupBonus: 0.18, src: 'assets/vehicle_harvester.png', drawH: 156 },
+        drone:     { id: 'drone',     name: 'Agri-Drone',     perk: 'Snappy lane switching!',  lerpMult: 1.45, pickupBonus: 0.04, src: 'assets/vehicle_drone.png',     drawH: 112 },
       };
 
       const ZONES = [
-        { id: 1, title: 'ZONE 1: RICE PADDY (นาข้าว)',         short: 'Zone 1: นาข้าว',            horizon: 'assets/horizon_zone1.jpg' },
-        { id: 2, title: 'ZONE 2: MODERN FIELD CROPS (พืชไร่)',  short: 'Zone 2: พืชไร่',            horizon: 'assets/horizon_zone2.jpg' },
-        { id: 3, title: 'ZONE 3: GREENHOUSE & FLOATING SOLAR', short: 'Zone 3: โซลาร์ & โรงเรือน', horizon: 'assets/horizon_zone3.jpg' },
+        { id: 1, title: 'ZONE 1: RICE PADDY',                 short: 'Zone 1: Rice Paddy',        horizon: 'assets/horizon_zone1.jpg' },
+        { id: 2, title: 'ZONE 2: MODERN FIELD CROPS',         short: 'Zone 2: Field Crops',       horizon: 'assets/horizon_zone2.jpg' },
+        { id: 3, title: 'ZONE 3: GREENHOUSE & FLOATING SOLAR', short: 'Zone 3: Solar & Greenhouse', horizon: 'assets/horizon_zone3.jpg' },
       ];
 
       // Start completely clean with ZERO mock players!
@@ -891,7 +894,7 @@
         });
         if ($('liveSyncLabel')) $('liveSyncLabel').textContent = isLive ? 'LIVE' : 'LOCAL';
         if ($('startSyncLabel')) $('startSyncLabel').textContent = isLive ? 'LIVE SYNC' : 'LOCAL';
-        if ($('lbSyncHint')) $('lbSyncHint').textContent = isLive ? '🟢 เชื่อมต่อสด Supabase' : 'คลิกปุ่ม LOCAL เพื่อเชื่อมสด';
+        if ($('lbSyncHint')) $('lbSyncHint').textContent = isLive ? '🟢 Live Supabase Sync' : 'Click LOCAL to connect';
       }
 
       const makeKey = (n, d) => `${String(n).trim().toLowerCase()}|${String(d).trim().toLowerCase()}`;
@@ -943,8 +946,8 @@
           else if (game.screen === 'gameover') {
             renderAllPlayersLb($('goLbList'), true);
             const r = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
-            $('goRankText').textContent = `อันดับของคุณ: #${r} / ${lbData.length} คน`;
-            $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
+            $('goRankText').textContent = `#${r} / ${lbData.length}`;
+            $('goPlayersCount').textContent = `ALL ${lbData.length} Players`;
           }
           return true;
         } catch (err) {
@@ -1085,7 +1088,7 @@
         screen: 'start', elapsed: 0, score: 0, lives: DIFFICULTY_CONFIG.startingLives,
         hasShield: false, turboTimer: 0, magnetTimer: 0, skidTimer: 0,
         mistCooldown: 0, sprayStreak: 0, comboCount: 0, multiplier: 1, prevMultiplier: 1, maxMultiplier: 1,
-        isOverdrive: false, zoneId: 1, prevZoneId: 1, zoneFade: 1, highestZoneLabel: 'Zone 1: นาข้าว', highestZoneId: 1,
+        isOverdrive: false, zoneId: 1, prevZoneId: 1, zoneFade: 1, highestZoneLabel: 'Zone 1: Rice Paddy', highestZoneId: 1,
         speed: DIFFICULTY_CONFIG.baseSpeed, scrollDist: 0,
         lane: 1, lanePos: 0, bank: 0,
         invulnTimer: 0, shakeTimer: 0, shakeAmp: 0, hitFlash: 0,
@@ -1154,7 +1157,7 @@
         game.lives = DIFFICULTY_CONFIG.startingLives;
         game.hasShield = false; game.turboTimer = 0; game.magnetTimer = 0; game.skidTimer = 0;
         game.mistCooldown = 0; game.sprayStreak = 0; game.comboCount = 0; game.multiplier = 1; game.prevMultiplier = 1; game.maxMultiplier = 1;
-        game.isOverdrive = false; game.zoneId = 1; game.prevZoneId = 1; game.zoneFade = 1; game.highestZoneLabel = 'Zone 1: นาข้าว'; game.highestZoneId = 1;
+        game.isOverdrive = false; game.zoneId = 1; game.prevZoneId = 1; game.zoneFade = 1; game.highestZoneLabel = 'Zone 1: Rice Paddy'; game.highestZoneId = 1;
         game.speed = DIFFICULTY_CONFIG.baseSpeed; game.lane = 1; game.lanePos = 0; game.bank = 0;
         game.invulnTimer = 0; game.shakeTimer = 0; game.hitFlash = 0;
         game.spawnTimer = 0.65; game.lastDoubleOpenLane = 1;
@@ -1164,7 +1167,7 @@
         game.lastRunNewBest = false; game.lastShareBlob = null; game.lastShareDataUrl = '';
         initButterflies(); stopConfetti();
 
-        showBanner('🌾 ZONE 1: นาข้าว', 'กดปุ่ม 💧 ฉีดน้ำดับควัน & เก็บของรอบคัน!');
+        showBanner('🌾 ZONE 1: RICE PADDY', 'Tap 💧 to clear smoke & pull nearby items!');
         sfx.zone();
         $('startScreen').classList.add('hidden');
         $('pauseScreen').classList.add('hidden');
@@ -1219,9 +1222,9 @@
           $('goTime').textContent = fmtTime(game.elapsed);
           $('goBest').textContent = player.personalBest.toLocaleString();
           $('goMaxCombo').textContent = `x${game.maxMultiplier}`;
-          $('goZone').textContent = `ไปถึง: ${game.highestZoneLabel}`;
+          $('goZone').textContent = `Reached: ${game.highestZoneLabel}`;
           $('goRankText').textContent = `#${localRank} / ${lbData.length}`;
-          $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
+          $('goPlayersCount').textContent = `ALL ${lbData.length} Players`;
           $('goStatRice').textContent = game.stats.rice;
           $('goStatLeaf').textContent = game.stats.leaf;
           $('goStatStar').textContent = game.stats.star;
@@ -1239,7 +1242,7 @@
           try {
             const rank = getRank(player.nickname, player.department, Math.max(player.personalBest, game.score));
             $('goRankText').textContent = `#${rank} / ${lbData.length}`;
-            $('goPlayersCount').textContent = `ALL ${lbData.length} คน`;
+            $('goPlayersCount').textContent = `ALL ${lbData.length} Players`;
             renderAllPlayersLb($('goLbList'), true);
           } catch {}
         });
@@ -1302,7 +1305,7 @@
 
         // Priority 2: Active ECO-MIST BLAST! (Clears smoke/mud/oil ahead + pulls nearby items!)
         if (game.mistCooldown > 0) {
-          showToast(`กำลังชาร์จละอองน้ำ... ${game.mistCooldown.toFixed(1)}s`);
+          showToast(`Eco-Mist charging... ${game.mistCooldown.toFixed(1)}s`);
           return;
         }
         game.mistCooldown = DIFFICULTY_CONFIG.ecoMistCooldownSec;
@@ -1330,7 +1333,7 @@
             clearedCount++;
             sfx.cleanAir();
             spawnBurst(ePt.x, ePt.y - 24, ['#FFFFFF', '#E1F5FE', '#A5D6A7', '#81D4FA'], 18, 60, 210);
-            spawnPopup(ePt.x, ePt.y - 54, e.kind === 'smog' ? `CLEAN AIR! +${pts}` : `WASHED! +${pts}`, '#A5F3FC', 22, e.kind === 'smog' ? 'ดับควันสำเร็จ!' : 'ล้างสะอาด!');
+            spawnPopup(ePt.x, ePt.y - 54, e.kind === 'smog' ? `CLEAN AIR! +${pts}` : `WASHED! +${pts}`, '#A5F3FC', 22, e.kind === 'smog' ? 'SMOKE CLEARED!' : 'SPOTLESS!');
             game.entities.splice(i, 1);
             popScore();
             continue;
@@ -1345,7 +1348,7 @@
         }
 
         if (clearedCount === 0 && pulledCount === 0) {
-          spawnPopup(pt.x, pt.y - 98, '💦 พ่นละอองน้ำ!', '#81D4FA', 18);
+          spawnPopup(pt.x, pt.y - 98, '💦 MIST BLAST!', '#81D4FA', 18);
         }
       }
 
@@ -1532,13 +1535,13 @@
         const zInfo = getZoneForTime(game.elapsed);
         if (game.elapsed >= 180 && !game.isOverdrive) {
           game.isOverdrive = true; game.highestZoneLabel = 'OVERDRIVE'; game.highestZoneId = 3;
-          sfx.overdrive(); showBanner('🔥 OVERDRIVE MODE!', 'ฟาร์มสปีดแตก • คะแนนคูณโบนัส!');
+          sfx.overdrive(); showBanner('🔥 OVERDRIVE MODE!', 'Max speed surge • Bonus multiplier!');
         }
         if (zInfo.id !== game.zoneId) {
           game.prevZoneId = game.zoneId; game.zoneId = zInfo.id; game.zoneFade = 0;
           if (!game.isOverdrive) {
-            if (zInfo.id === 2) { game.highestZoneLabel = 'Zone 2: พืชไร่'; game.highestZoneId = 2; showBanner('🌽 ZONE 2: พืชไร่', 'เก็บใบ Zero-Burn • กด 💧 ดับควันเผาตอซัง!'); }
-            else if (zInfo.id === 3) { game.highestZoneLabel = 'Zone 3: โซลาร์ & โรงเรือน'; game.highestZoneId = 3; showBanner('☀️ ZONE 3: โซลาร์ & โรงเรือน', 'ความเร็วสูง • กด PRECISION SPRAY (+300)!'); }
+            if (zInfo.id === 2) { game.highestZoneLabel = 'Zone 2: Field Crops'; game.highestZoneId = 2; showBanner('🌽 ZONE 2: FIELD CROPS', 'Grab Zero-Burn badges • Clear smoke with 💧!'); }
+            else if (zInfo.id === 3) { game.highestZoneLabel = 'Zone 3: Solar & Greenhouse'; game.highestZoneId = 3; showBanner('☀️ ZONE 3: SOLAR & GREENHOUSE', 'High speed • Hit PRECISION SPRAY (+300)!'); }
           }
           sfx.zone();
         }
@@ -1670,13 +1673,13 @@
         if (e.kind === 'turbo') {
           game.turboTimer = DIFFICULTY_CONFIG.turboDurationSec; game.score += e.points; sfx.powerUp();
           spawnBurst(pt.x, pt.y - 30, ['#FF6600', '#FFC107', '#FFFFFF'], 22, 90, 280);
-          spawnPopup(pt.x, pt.y - 68, '⚡ TURBO!', '#FFE082', 26, 'ชนทะลุสิ่งกีดขวาง!');
+          spawnPopup(pt.x, pt.y - 68, '⚡ TURBO!', '#FFE082', 26, 'SMASH OBSTACLES!');
           popScore(); return;
         }
         if (e.kind === 'magnet') {
           game.magnetTimer = DIFFICULTY_CONFIG.magnetDurationSec; game.score += e.points; sfx.powerUp();
           spawnBurst(pt.x, pt.y - 30, ['#2196F3', '#90CAF9', '#FFE082'], 22, 90, 260);
-          spawnPopup(pt.x, pt.y - 68, '🧲 MAGNET!', '#90CAF9', 26, 'ดูดของทั้ง 3 เลน!');
+          spawnPopup(pt.x, pt.y - 68, '🧲 MAGNET!', '#90CAF9', 26, 'PULL ALL 3 LANES!');
           popScore(); return;
         }
         game.comboCount += 1; updateCombo();
@@ -1721,7 +1724,7 @@
         game.invulnTimer = DIFFICULTY_CONFIG.invincibilityDurationMs / 1000;
         game.hitFlash = 0.28; game.shakeTimer = 0.34; game.shakeAmp = 10; sfx.crash();
         spawnBurst(pt.x, pt.y - 30, ['#8D6E63', '#D7CCC8', '#FF6600', '#FFC107'], 20, 80, 260);
-        const msg = kind === 'buffalo' ? 'โอ๊ย! ชนควายน้อย!' : kind === 'smog' ? 'แค่กๆ! ควันพิษ!' : kind === 'oil' ? 'ลื่นน้ำมัน! -1 ❤️' : 'OUCH! -1 ❤️';
+        const msg = kind === 'buffalo' ? 'OH! BABY BUFFALO!' : kind === 'smog' ? 'COUGH! SMOKE!' : kind === 'oil' ? 'OIL SLIP! -1 ❤️' : 'OUCH! -1 ❤️';
         spawnPopup(pt.x, pt.y - 115, msg, '#FF5252', 24);
         updateHud();
         if (game.lives <= 0) endGame();
@@ -2165,7 +2168,7 @@
         ctx.beginPath(); ctx.arc(-24, -26 + wob, 24, 0, Math.PI * 2); ctx.arc(24, -24 - wob, 22, 0, Math.PI * 2); ctx.arc(0, -42, 29, 0, Math.PI * 2); ctx.arc(0, -18, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#FF5722'; ctx.beginPath(); ctx.arc(-10, -20 + wob, 4.5, 0, Math.PI * 2); ctx.arc(12, -32 - wob, 3.8, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#FFCDD2'; ctx.font = '800 10.5px Fredoka, Prompt, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('NO BURN!', 0, -42);
-        ctx.fillStyle = '#81D4FA'; ctx.font = '700 9px Fredoka, Prompt, sans-serif'; ctx.fillText('💧 ดับควัน!', 0, -28);
+        ctx.fillStyle = '#81D4FA'; ctx.font = '700 9px Fredoka, Prompt, sans-serif'; ctx.fillText('💧 CLEAR!', 0, -28);
       }
       function drawRock3D() {
         ctx.fillStyle = '#78909C'; ctx.strokeStyle = '#263238'; ctx.lineWidth = 3;
@@ -2379,7 +2382,7 @@
         g.fillStyle = '#A5D6A7'; g.font = '700 28px Prompt, sans-serif';
         g.fillText(`🌾 ${game.stats.rice}   🍃 ${game.stats.leaf}   ⭐ ${game.stats.star}   💧 ${game.stats.spray}   💦 ${game.stats.clean}`, 540, 1192);
         g.fillStyle = 'rgba(255,255,255,0.88)'; g.font = '600 26px Prompt, sans-serif';
-        g.fillText(`ไปถึง: ${game.highestZoneLabel}  •  มาแข่งทำลายสถิติกันเลย! 🚜`, 540, 1252);
+        g.fillText(`Reached: ${game.highestZoneLabel}  •  Beat this score! 🚜`, 540, 1252);
 
         return sc;
       }
@@ -2396,16 +2399,16 @@
           if (isLineInApp) {
             $('lineInAppHint').classList.remove('hidden');
             $('normalSaveHint').classList.add('hidden');
-            $('downloadCardBtn').textContent = '🌐 เปิดใน Chrome / Safari เพื่อเซฟรูป';
+            $('downloadCardBtn').textContent = '🌐 Open in Chrome / Safari to Save';
           } else {
             $('lineInAppHint').classList.add('hidden');
             $('normalSaveHint').classList.remove('hidden');
-            $('downloadCardBtn').textContent = '⬇️ บันทึกรูปคะแนนลงเครื่อง (.png)';
+            $('downloadCardBtn').textContent = '⬇️ Save Score Card (.png)';
           }
           $('shareModal').classList.remove('hidden');
         } catch (err) {
           console.warn('Share card export blocked:', err);
-          showToast('เปิดผ่าน http:// เพื่อสร้างรูปแชร์ได้ครับ!');
+          showToast('Open over http(s) to generate share card!');
         }
       }
 
@@ -2429,7 +2432,7 @@
         if (game.magnetTimer > 0) { $('puMagnetSec').textContent = `${game.magnetTimer.toFixed(1)}s`; $('puMagnetFill').style.width = `${(game.magnetTimer / DIFFICULTY_CONFIG.magnetDurationSec) * 100}%`; }
 
         const z = getZoneForTime(game.elapsed);
-        $('hudZoneTitle').textContent = game.isOverdrive ? '🔥 OVERDRIVE MODE (ฟาร์มสปีดแตก!)' : z.title;
+        $('hudZoneTitle').textContent = game.isOverdrive ? '🔥 OVERDRIVE MODE!' : z.title;
         const activeStep = game.isOverdrive ? 4 : z.id;
         for (let i = 1; i <= 4; i++) {
           $(`zn${i}`).classList.toggle('active', i === activeStep);
@@ -2443,7 +2446,7 @@
       function renderAllPlayersLb(container, showTime = false) {
         container.innerHTML = '';
         if (lbData.length === 0) {
-          container.innerHTML = '<div style="text-align:center; padding:26px 12px; font-size:12px; color:rgba(255,255,255,0.78); line-height:1.5;">🌱 ยังไม่มีคะแนน<br />เล่นเป็นคนแรกของบริษัทเลย! 🚜</div>';
+          container.innerHTML = '<div style="text-align:center; padding:26px 12px; font-size:12px; color:rgba(255,255,255,0.78); line-height:1.5;">🌱 No scores yet<br />Be the first player on the board! 🚜</div>';
           return;
         }
         const myK = makeKey(player.nickname, player.department);
@@ -2481,7 +2484,7 @@
               <span style="width:20px; text-align:center; font-family:'Fredoka',sans-serif; font-weight:700; flex-shrink:0;">${medal}</span>
               <div style="min-width:0;">
                 <div style="font-weight:700; font-size:10.5px; line-height:1.2;">${esc(t.dept)}</div>
-                <div style="font-size:9px; opacity:0.78;">${t.count} คน • Top ${t.top.toLocaleString()}</div>
+                <div style="font-size:9px; opacity:0.78;">${t.count} ${t.count === 1 ? 'player' : 'players'} • Top ${t.top.toLocaleString()}</div>
               </div>
             </div>
             <span style="font-family:'Fredoka',sans-serif; font-weight:700; color:#FFE082; white-space:nowrap; font-size:10.5px;">AVG ${t.avg.toLocaleString()}</span>
@@ -2506,7 +2509,7 @@
         $('lbMyLine').textContent = `#${myRank} ${player.nickname || 'YOU'} (${shortDept(player.department)})`;
         $('lbMyPts').textContent = `${liveScore.toLocaleString()} PTS`;
         $('lbGapText').textContent = myRank > 1 && lbData[myRank - 2] ? `+${Math.max(10, lbData[myRank - 2].best_score - liveScore).toLocaleString()} TO RANK #${myRank - 1}!` : '👑 #1 FARM CHAMPION!';
-        $('lbRankFooter').textContent = `เลื่อนดูได้ครบทุกคน • YOUR RANK: #${myRank} / ${lbData.length}`;
+        $('lbRankFooter').textContent = `Scroll to view all • YOUR RANK: #${myRank} / ${lbData.length}`;
       }
 
       function renderStart() {
@@ -2514,7 +2517,7 @@
         $('inputDepartment').value = DEPARTMENTS.includes(player.department) ? player.department : DEPARTMENTS[0];
         player.personalBest = getPlayerBest(player.nickname, player.department);
         $('startBestVal').textContent = player.personalBest.toLocaleString();
-        $('startBestWho').textContent = player.nickname ? `${player.nickname} • ${shortDept(player.department)}` : 'ยังไม่ได้เริ่มเล่น';
+        $('startBestWho').textContent = player.nickname ? `${player.nickname} • ${shortDept(player.department)}` : 'Ready to play';
         document.querySelectorAll('.veh-card').forEach((c) => c.classList.toggle('selected', c.dataset.vehicle === player.selectedVehicle));
         $('vehiclePerkText').textContent = VEHICLES[player.selectedVehicle].perk;
         renderAllPlayersLb($('startLbList'), false);
@@ -2551,7 +2554,7 @@
       $('lbMyCard').addEventListener('click', () => {
         const meRow = $('liveLbList').querySelector('[data-me="1"]');
         if (meRow) meRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        else showToast('เล่นจบรอบแรกเพื่อบันทึกอันดับลงตารางได้เลย! 🚜');
+        else showToast('Finish your first run to appear on the board! 🚜');
       });
 
       $('startForm').addEventListener('submit', (e) => {
@@ -2584,8 +2587,8 @@
         $('sbUrlInput').value = sbConfig.url || '';
         $('sbKeyInput').value = sbConfig.anonKey || '';
         $('sbStatusMsg').textContent = lbMode === 'live'
-          ? `🟢 เชื่อมต่อ Supabase LIVE แล้ว! (${lbData.length} ผู้เล่น)`
-          : '🟡 ขณะนี้อยู่ในโหมด Local / Demo';
+          ? `🟢 Supabase LIVE connected! (${lbData.length} players)`
+          : '🟡 Currently in Local / Demo mode';
         $('supabaseModal').classList.remove('hidden');
       }
       $('liveSyncBadge').addEventListener('click', openSupabaseModal);
@@ -2594,17 +2597,17 @@
       $('sbSaveBtn').addEventListener('click', async () => {
         const u = $('sbUrlInput').value.trim().replace(/\/$/, '');
         const k = $('sbKeyInput').value.trim();
-        if (!u || !k) { $('sbStatusMsg').textContent = '⚠️ กรุณากรอกทั้ง URL และ Anon Key'; return; }
-        $('sbStatusMsg').textContent = '⏳ กำลังทดสอบเชื่อมต่อ...';
+        if (!u || !k) { $('sbStatusMsg').textContent = '⚠️ Please enter both URL and Anon Key'; return; }
+        $('sbStatusMsg').textContent = '⏳ Testing connection...';
         sbConfig = { url: u, anonKey: k, table: DEFAULT_SUPABASE_CONFIG.table };
         localStorage.setItem(SUPABASE_STORAGE_KEY, JSON.stringify({ url: u, anonKey: k }));
         const ok = await fetchRemoteLb();
         if (ok) {
-          $('sbStatusMsg').textContent = `✅ เชื่อมต่อสำเร็จ! ดึงได้ ${lbData.length} รายการ`;
-          showToast('🟢 เชื่อมต่อ Supabase Live แล้ว!');
+          $('sbStatusMsg').textContent = `✅ Connected! Loaded ${lbData.length} records`;
+          showToast('🟢 Supabase Live connected!');
           setTimeout(() => $('supabaseModal').classList.add('hidden'), 700);
         } else {
-          $('sbStatusMsg').textContent = '❌ เชื่อมต่อไม่สำเร็จ — เช็ก URL / Key หรือรัน supabase-setup.sql ก่อนครับ';
+          $('sbStatusMsg').textContent = '❌ Connection failed — check URL / Key or supabase-setup.sql';
         }
       });
       $('sbClearBtn').addEventListener('click', () => {
@@ -2613,7 +2616,7 @@
         lbMode = 'local'; lbData = loadLb();
         updateSyncBadges(); renderStart(); renderLiveLb(true);
         $('supabaseModal').classList.add('hidden');
-        showToast('กลับสู่โหมด Local แล้ว');
+        showToast('Switched back to Local mode');
       });
 
       function loop(now) { const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; update(dt); draw(); requestAnimationFrame(loop); }
