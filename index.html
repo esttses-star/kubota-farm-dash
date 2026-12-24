@@ -821,11 +821,20 @@
       //    click the LOCAL/LIVE badge inside the game to configure.
       // ================================================================
       const DEFAULT_SUPABASE_CONFIG = {
-        url: '',      // e.g. 'https://abcdefghijkl.supabase.co'
-        anonKey: '',  // Project Settings -> API -> anon public key
+        url: 'https://opsyteaeftdipdtrdacu.supabase.co',
+        anonKey: 'sb_publishable_fmrP1QM_jzMznnvfwiyCzA_nuIpOgPu',
         table: 'leaderboard',
       };
       const SUPABASE_STORAGE_KEY = 'kubota_endless_supabase_v1';
+
+      function sbHeaders(extra = {}) {
+        const h = { apikey: sbConfig.anonKey, ...extra };
+        // Legacy JWT anon keys (eyJ...) also pass Authorization Bearer; new sb_publishable_ keys only need apikey.
+        if (sbConfig.anonKey && sbConfig.anonKey.startsWith('eyJ')) {
+          h.Authorization = `Bearer ${sbConfig.anonKey}`;
+        }
+        return h;
+      }
 
       function loadSbConfig() {
         try {
@@ -886,9 +895,7 @@
         }
         try {
           const url = `${sbConfig.url}/rest/v1/${sbConfig.table}?select=nickname,department,best_score,survival_time_sec,max_combo,zone_reached&order=best_score.desc,survival_time_sec.desc&limit=250`;
-          const res = await fetch(url, {
-            headers: { apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}` },
-          });
+          const res = await fetch(url, { headers: sbHeaders() });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const rows = await res.json();
           lbMode = 'live';
@@ -949,7 +956,7 @@
           const playerKey = makeKey(entry.nickname, entry.department);
           const checkRes = await fetch(
             `${sbConfig.url}/rest/v1/${sbConfig.table}?player_key=eq.${encodeURIComponent(playerKey)}&select=best_score,survival_time_sec`,
-            { headers: { apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}` } }
+            { headers: sbHeaders() }
           );
           const existing = checkRes.ok ? await checkRes.json() : [];
 
@@ -959,10 +966,7 @@
             if (entry.best_score > curScore || (entry.best_score === curScore && entry.survival_time_sec > curTime)) {
               await fetch(`${sbConfig.url}/rest/v1/${sbConfig.table}?player_key=eq.${encodeURIComponent(playerKey)}`, {
                 method: 'PATCH',
-                headers: {
-                  apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}`,
-                  'Content-Type': 'application/json', Prefer: 'return=minimal',
-                },
+                headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
                 body: JSON.stringify({
                   best_score: entry.best_score,
                   survival_time_sec: entry.survival_time_sec,
@@ -975,10 +979,7 @@
           } else {
             await fetch(`${sbConfig.url}/rest/v1/${sbConfig.table}`, {
               method: 'POST',
-              headers: {
-                apikey: sbConfig.anonKey, Authorization: `Bearer ${sbConfig.anonKey}`,
-                'Content-Type': 'application/json', Prefer: 'return=minimal',
-              },
+              headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
               body: JSON.stringify({
                 player_key: playerKey,
                 nickname: entry.nickname.trim(),
