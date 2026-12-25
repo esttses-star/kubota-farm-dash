@@ -344,6 +344,58 @@
       border: 1.5px solid #FFE082; color: #FFE082; font-size: 12px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease; white-space: nowrap;
     }
+    /* ==================== PREMIUM UI MOTION ==================== */
+    .zone-prog { width: 100%; height: 8px; border-radius: 999px; background: rgba(0,0,0,0.46); border: 1px solid rgba(255,255,255,0.32); overflow: hidden; }
+    .zone-prog > div {
+      position: relative; height: 100%; width: 0%; border-radius: 999px; overflow: hidden;
+      background: linear-gradient(90deg, #7CE35E 0%, #FFD54F 62%, #FF6600 100%);
+      box-shadow: 0 0 10px rgba(255,193,7,0.85); transition: width 0.25s linear;
+    }
+    .zone-prog > div::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+      animation: barShine 1.6s linear infinite;
+    }
+    @keyframes barShine { to { left: 120%; } }
+    .zone-prog.overdrive > div { background: linear-gradient(90deg, #FF6600, #FFC107, #FF6600); animation: odPulse 0.6s ease-in-out infinite alternate; }
+    @keyframes odPulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+
+    .cta-btn:hover:not(:active) { transform: translateY(-3px) scale(1.035); filter: brightness(1.08); box-shadow: 0 8px 0 #7C2300, 0 16px 28px rgba(255,102,0,0.55); }
+    #startForm .cta-btn { animation: ctaBreath 1.8s ease-in-out infinite; }
+    #startForm .cta-btn:hover { animation: none; }
+    @keyframes ctaBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+    .sub-btn { transition: transform 0.12s cubic-bezier(.3,1.6,.5,1), background 0.15s ease; }
+    .sub-btn:hover:not(:active) { transform: translateY(-2px) scale(1.05); }
+    .sub-btn:active { transform: scale(0.95); }
+    .line-btn:hover:not(:active) { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+    .util-btn { transition: transform 0.12s cubic-bezier(.3,1.6,.5,1), background 0.15s ease; }
+    .util-btn:hover:not(:active) { transform: translateY(-2px) scale(1.12) rotate(-4deg); }
+    .steer-btn:hover:not(:active):not(.pressed) { transform: translateY(-3px) scale(1.04); filter: brightness(1.12); }
+    .spray-orb:hover:not(:active) { transform: scale(1.08); filter: brightness(1.12); }
+    .veh-card { transition: transform 0.14s cubic-bezier(.3,1.6,.5,1), background 0.15s ease; }
+    .veh-card:active { transform: scale(0.94); }
+    .veh-card.selected { animation: vehBounce 0.45s cubic-bezier(.3,1.7,.5,1); }
+    @keyframes vehBounce { 0% { transform: scale(0.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .veh-card.selected img { animation: vehFloat 1.8s ease-in-out infinite; }
+    @keyframes vehFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+    .modal-card, #pauseScreen .glass-panel { animation: popIn 0.42s cubic-bezier(.2,1.5,.4,1); }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.82) translateY(22px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    #gameOverScreen .go-summary-col > * { animation: riseIn 0.5s cubic-bezier(.2,1.4,.4,1) both; }
+    #gameOverScreen .go-summary-col > *:nth-child(1) { animation-delay: 0.05s; }
+    #gameOverScreen .go-summary-col > *:nth-child(2) { animation-delay: 0.12s; }
+    #gameOverScreen .go-summary-col > *:nth-child(3) { animation-delay: 0.2s; }
+    #gameOverScreen .go-summary-col > *:nth-child(4) { animation-delay: 0.3s; }
+    #gameOverScreen .go-summary-col > *:nth-child(5) { animation-delay: 0.38s; }
+    #gameOverScreen .go-summary-col > *:nth-child(6) { animation-delay: 0.46s; }
+    #gameOverScreen .go-summary-col > *:nth-child(7) { animation-delay: 0.52s; }
+    @keyframes riseIn { 0% { opacity: 0; transform: translateY(18px) scale(0.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    #goScore { animation: scoreGlow 1.6s ease-in-out 0.6s infinite alternate; }
+    @keyframes scoreGlow { from { text-shadow: 0 3px 0 rgba(100,30,0,0.45); } to { text-shadow: 0 3px 0 rgba(100,30,0,0.45), 0 0 22px rgba(255,235,130,0.95); } }
+    #goNewBestBadge { animation: badgeWiggle 0.9s ease-in-out infinite; }
+    @keyframes badgeWiggle { 0%,100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.08); } }
+    .lb-row { transition: transform 0.12s ease, background 0.15s ease; }
+    .lb-row:hover { transform: translateX(-3px); background: rgba(255,255,255,0.18); }
   </style>
 </head>
 <body>
@@ -398,6 +450,7 @@
           <div id="za3" class="z-arrow"></div>
           <div id="zn4" class="z-node"><div class="z-circle">🔥</div><span>Overdrive</span></div>
         </div>
+        <div id="zoneProg" class="zone-prog"><div id="zoneProgFill"></div></div>
       </div>
       <div id="hudStopwatch" class="glass-pill stopwatch-pill">00:00</div>
     </div>
@@ -1289,7 +1342,7 @@
           $('goPlayerName').textContent = player.nickname || 'Player';
           $('goPlayerDept').textContent = player.department;
           $('goNewBestBadge').classList.toggle('hidden', !isNewBest);
-          $('goScore').textContent = game.score.toLocaleString();
+          countUp($('goScore'), game.score, 1000);
           $('goTime').textContent = fmtTime(game.elapsed);
           $('goBest').textContent = player.personalBest.toLocaleString();
           $('goMaxCombo').textContent = `x${game.maxMultiplier}`;
@@ -1335,6 +1388,19 @@
             rot: Math.random() * Math.PI * 2, vr: rand(-7, 7), shape
           });
         }
+      }
+      function spawnDebris(x, y, colors, count = 14) {
+        for (let i = 0; i < count; i++) {
+          const a = -Math.PI * rand(0.1, 0.9), s = rand(120, 360);
+          game.particles.push({
+            x: x + rand(-14, 14), y, vx: Math.cos(a) * s * (Math.random() < 0.5 ? -1 : 1), vy: Math.sin(a) * s,
+            size: rand(4, 9), color: colors[i % colors.length], life: rand(0.5, 0.95), max: 0.95, gravity: 720,
+            rot: Math.random() * 6.28, vr: rand(-12, 12), shape: 'debris'
+          });
+        }
+      }
+      function spawnRing(x, y, color = '#FFFFFF', size = 18, life = 0.45) {
+        game.particles.push({ x, y, vx: 0, vy: 0, size, color, life, max: life, gravity: 0, rot: 0, vr: 0, shape: 'ring' });
       }
       function spawnWaterCrown(x, y, count = 14) {
         for (let i = 0; i < count; i++) {
@@ -1471,6 +1537,15 @@
         game.prevMultiplier = game.multiplier;
       }
 
+      function countUp(el, target, ms = 900) {
+        const t0 = performance.now();
+        const step = (n) => {
+          const k = Math.min(1, (n - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * e).toLocaleString();
+          if (k < 1) requestAnimationFrame(step); else el.textContent = target.toLocaleString();
+        };
+        requestAnimationFrame(step);
+      }
       function popScore() { const el = $('hudScore'); el.classList.remove('score-pop'); void el.offsetWidth; el.classList.add('score-pop'); }
 
       const downKeys = {};
@@ -1804,6 +1879,7 @@
         else { game.stats.star++; spawnBurst(pt.x, pt.y - 26, ['#FFF59D', '#FFD54F', '#FF9800', '#FFFFFF'], 16, 80, 250, 'sparkle'); }
 
         sfx.pickup(e.kind, game.comboCount);
+        spawnRing(pt.x, pt.y - 30, e.kind === 'leaf' ? '#A5D6A7' : e.kind === 'drop' ? '#81D4FA' : '#FFE082', 16, 0.4);
         const sub = e.kind === 'rice' ? 'RICE!' : e.kind === 'drop' ? 'FRESH DROP!' : e.kind === 'leaf' ? 'ZERO BURN!' : e.kind === 'gem' ? 'MEGA GEM!' : 'STAR!';
         const col = e.kind === 'leaf' ? '#A5D6A7' : e.kind === 'drop' ? '#81D4FA' : '#FFE082';
         spawnPopup(pt.x, pt.y - 60, `+${pts.toLocaleString()}`, col, e.kind === 'gem' ? 27 : 23, sub);
@@ -1836,6 +1912,9 @@
         game.invulnTimer = DIFFICULTY_CONFIG.invincibilityDurationMs / 1000;
         game.hitFlash = 0.28; game.shakeTimer = 0.34; game.shakeAmp = 10; sfx.crash();
         spawnBurst(pt.x, pt.y - 30, ['#8D6E63', '#D7CCC8', '#FF6600', '#FFC107'], 20, 80, 260);
+        spawnDebris(pt.x, pt.y - 30, ['#8D6E63', '#A1887F', '#FF8A3D', '#FFD54F', '#5D4037'], 16);
+        spawnRing(pt.x, pt.y - 40, '#FFB74D', 24, 0.5);
+        spawnRing(pt.x, pt.y - 40, '#FFFFFF', 12, 0.36);
         const msg = kind === 'buffalo' ? 'OH! BABY BUFFALO!' : kind === 'smog' ? 'COUGH! SMOKE!' : kind === 'oil' ? 'OIL SLIP! -1 ❤️' : 'OUCH! -1 ❤️';
         spawnPopup(pt.x, pt.y - 115, msg, '#FF5252', 24);
         updateHud();
@@ -1911,6 +1990,12 @@
 
         drawButterflies(); drawParticles(); drawPopups();
         if (game.banner && game.screen === 'playing') drawBanner(game.banner);
+        if (game.screen === 'playing' && (game.speed > 500 || game.turboTimer > 0)) {
+          const sv = Math.min(1, (game.speed - 480) / 380 + (game.turboTimer > 0 ? 0.35 : 0));
+          const vg = ctx.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.38, W / 2, H * 0.55, Math.max(W, H) * 0.78);
+          vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, game.turboTimer > 0 ? `rgba(255,140,0,${0.30 * sv})` : `rgba(10,40,70,${0.26 * sv})`);
+          ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+        }
         if (game.hitFlash > 0) { ctx.fillStyle = `rgba(239,68,68,${game.hitFlash * 0.62})`; ctx.fillRect(0, 0, W, H); }
         ctx.restore();
       }
@@ -1926,7 +2011,8 @@
           let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
           if (ir > dr) { sw = sh * dr; sx = (img.naturalWidth - sw) * 0.5; }
           else { sh = sw / dr; sy = Math.max(0, img.naturalHeight - sh); }
-          ctx.save(); ctx.globalAlpha = a; ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, bgH); ctx.restore();
+          const par = -(game.lanePos || 0) * 22;
+          ctx.save(); ctx.globalAlpha = a; ctx.drawImage(img, sx, sy, sw, sh, par - 30, 0, W + 60, bgH); ctx.restore();
         };
         if (game.zoneFade < 1) paint(assets.horizons[game.prevZoneId], 1);
         paint(assets.horizons[game.zoneId], game.zoneFade);
@@ -1955,6 +2041,27 @@
           ctx.ellipse(cx, cy, 78 + c * 14, 18, 0, 0, Math.PI * 2);
           ctx.ellipse(cx + 38, cy - 10, 44, 16, 0, 0, Math.PI * 2);
           ctx.fill();
+        }
+        ctx.restore();
+
+        // Parallax rolling-hill layers (far -> near) that slide opposite to steering
+        const hillCols = game.zoneId === 2 ? ['rgba(200,184,92,0.34)', 'rgba(170,160,70,0.46)'] : game.zoneId === 3 ? ['rgba(110,200,185,0.34)', 'rgba(70,170,150,0.46)'] : ['rgba(120,196,110,0.34)', 'rgba(80,160,76,0.46)'];
+        [[0.5, 34, 0.0075, 0], [1.0, 22, 0.011, 2.2]].forEach(([k, amp, fq, ph], li) => {
+          const off = -(game.lanePos || 0) * (30 + li * 36);
+          const base = bgH + 2;
+          const hg = ctx.createLinearGradient(0, base - amp * 2, 0, base);
+          hg.addColorStop(0, hillCols[li]); hg.addColorStop(1, 'rgba(255,255,255,0.05)');
+          ctx.save(); ctx.fillStyle = hg; ctx.beginPath(); ctx.moveTo(-60, base);
+          for (let x = -60; x <= W + 60; x += 24) ctx.lineTo(x, base - amp - Math.sin((x - off) * fq + ph) * amp * 0.9 - Math.sin((x - off) * fq * 2.3 + ph) * amp * 0.3);
+          ctx.lineTo(W + 60, base); ctx.closePath(); ctx.fill(); ctx.restore();
+        });
+
+        // Distant birds gliding across the sky
+        ctx.save(); ctx.strokeStyle = 'rgba(40,52,64,0.62)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        for (let b = 0; b < 4; b++) {
+          const bx = ((tSky * (26 + b * 7) + b * 190) % (W + 160)) - 80, by = bgH * (0.2 + (b % 2) * 0.09) + Math.sin(tSky * 1.4 + b) * 8;
+          const fl = Math.sin(tSky * 9 + b * 2) * 5;
+          ctx.beginPath(); ctx.moveTo(bx - 9, by - fl); ctx.quadraticCurveTo(bx - 4, by - 4, bx, by); ctx.quadraticCurveTo(bx + 4, by - 4, bx + 9, by - fl); ctx.stroke();
         }
         ctx.restore();
       }
@@ -2530,6 +2637,13 @@
             ctx.quadraticCurveTo(p.size * 0.85, p.size * 0.1, 0, p.size * 0.9);
             ctx.quadraticCurveTo(-p.size * 0.85, p.size * 0.1, 0, -p.size * 1.2);
             ctx.closePath(); ctx.fill();
+          } else if (p.shape === 'debris') {
+            ctx.rotate(p.rot || 0);
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+          } else if (p.shape === 'ring') {
+            const grow = p.size + (1 - a) * p.size * 3.6;
+            ctx.strokeStyle = p.color; ctx.lineWidth = 4 * a + 1;
+            ctx.beginPath(); ctx.ellipse(0, 0, grow, grow * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
           } else if (p.shape === 'star') {
             ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 === 0 ? p.size * 1.45 : p.size * 0.5; const ang = (Math.PI / 4) * i; if (i === 0) ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r); else ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); } ctx.closePath(); ctx.fill();
           } else { ctx.beginPath(); ctx.arc(0, 0, p.size, 0, Math.PI * 2); ctx.fill(); }
@@ -2538,7 +2652,11 @@
       }
       function drawPopups() {
         for (const p of game.popups) {
+          const age = 1 - p.life / p.max;
+          const sc = age < 0.16 ? 0.45 + (age / 0.16) * 0.85 : age < 0.28 ? 1.3 - ((age - 0.16) / 0.12) * 0.3 : 1;
           ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (p.life / p.max) * 1.45));
+          ctx.translate(p.x, p.y); ctx.scale(sc, sc); ctx.translate(-p.x, -p.y);
+          ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           const sz = W < 960 ? Math.max(15, p.size * 0.82) : p.size;
           ctx.font = `800 ${sz}px Fredoka, Prompt, sans-serif`; ctx.lineWidth = 5; ctx.strokeStyle = '#4A1D00';
@@ -2707,6 +2825,12 @@
 
         const z = getZoneForTime(game.elapsed);
         $('hudZoneTitle').textContent = game.isOverdrive ? '🔥 OVERDRIVE MODE!' : z.title;
+        {
+          const el = game.elapsed;
+          const zp = game.isOverdrive ? 1 : el < 60 ? el / 60 : el < 120 ? (el - 60) / 60 : (el - 120) / 60;
+          $('zoneProgFill').style.width = `${Math.max(2, Math.min(100, zp * 100))}%`;
+          $('zoneProg').classList.toggle('overdrive', !!game.isOverdrive);
+        }
         const activeStep = game.isOverdrive ? 4 : z.id;
         for (let i = 1; i <= 4; i++) {
           $(`zn${i}`).classList.toggle('active', i === activeStep);
